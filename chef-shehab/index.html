@@ -91,6 +91,35 @@ h2 em{font-family:var(--serif);font-style:italic;text-transform:none;font-weight
 .frame .yt{position:absolute;top:50%;left:50%;width:177.78vh;min-width:100%;height:56.25vw;min-height:100%;transform:translate(-50%,-50%) scale(var(--zs,1.25));pointer-events:none}
 .frame .yt iframe,.frame .yt div{width:100%;height:100%;border:0}
 .frame .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,16,.05),rgba(18,16,16,.55))}
+
+/* today vs with us */
+.vs{background:var(--ink2)}
+.switch{display:inline-flex;margin-top:6vh;background:#2a2521;border-radius:60px;padding:6px;position:relative;user-select:none;touch-action:manipulation}
+.switch button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:16px 30px;border-radius:60px;transition:color .4s}
+.switch button.on{color:var(--ink)}
+.switch .knob{position:absolute;top:6px;bottom:6px;left:6px;border-radius:60px;background:var(--accent);transition:transform .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1)}
+.vs .hintx{margin-left:18px;vertical-align:middle}
+.rows{margin-top:6vh;border-top:1px solid #3a332d}
+.vrow{display:grid;grid-template-columns:220px 1fr;gap:30px;padding:28px 0;border-bottom:1px solid #3a332d;align-items:center}
+.vrow h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.2vw,44px);text-transform:uppercase;line-height:1;transition:color .5s}
+.vrow .cell{position:relative;min-height:66px}
+.vrow .t,.vrow .w{position:absolute;inset:0;display:flex;align-items:center;font-size:clamp(19px,1.8vw,24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.vrow .t{color:#9c9286}
+.vrow .w{color:var(--paper);opacity:0;transform:translateY(18px)}
+.vs.with .vrow .t{opacity:0;transform:translateY(-18px)}
+.vs.with .vrow .w{opacity:1;transform:none}
+.vs.with .vrow h3{color:var(--accent)}
+.vs .vrow:nth-child(2) .t,.vs .vrow:nth-child(2) .w{transition-delay:.05s}
+.vs .vrow:nth-child(3) .t,.vs .vrow:nth-child(3) .w{transition-delay:.1s}
+.vs .vrow:nth-child(4) .t,.vs .vrow:nth-child(4) .w{transition-delay:.15s}
+.vs .vrow:nth-child(5) .t,.vs .vrow:nth-child(5) .w{transition-delay:.2s}
+.vs .vrow:nth-child(6) .t,.vs .vrow:nth-child(6) .w{transition-delay:.25s}
+.vs .meter{margin-top:7vh;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.vs .bar2 span{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vs .bar2 div{height:10px;background:#2a2521;border-radius:10px;margin-top:12px;overflow:hidden}
+.vs .bar2 i{display:block;height:100%;border-radius:10px;background:var(--accent);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:820px){.vrow{grid-template-columns:1fr;gap:10px}.vrow .cell{min-height:96px}.vs .meter{grid-template-columns:1fr}}
+
 @media (max-width:820px){.frame .shade{background:linear-gradient(180deg,rgba(18,16,16,.1),rgba(18,16,16,.8))}}
 .reel .cap{position:absolute;left:6vw;bottom:9vh;z-index:3;max-width:760px;opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0))*40px))}
 .reel .cap h2{font-size:clamp(46px,5.2vw,92px)}
@@ -201,6 +230,35 @@ h2 em{font-family:var(--serif);font-style:italic;text-transform:none;font-weight
 .sign{margin-top:7vh;font-family:var(--hand);font-size:26px;color:var(--accent)}
 footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;padding:30px}
 
+
+/* today vs with us */
+.vs{background:var(--ink2)}
+.switch{display:inline-flex;margin-top:6vh;background:#2a2521;border-radius:60px;padding:6px;position:relative;user-select:none;touch-action:manipulation}
+.switch button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:16px 30px;border-radius:60px;transition:color .4s}
+.switch button.on{color:var(--ink)}
+.switch .knob{position:absolute;top:6px;bottom:6px;left:6px;border-radius:60px;background:var(--accent);transition:transform .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1)}
+.vs .hintx{margin-left:18px;vertical-align:middle}
+.rows{margin-top:6vh;border-top:1px solid #3a332d}
+.vrow{display:grid;grid-template-columns:220px 1fr;gap:30px;padding:28px 0;border-bottom:1px solid #3a332d;align-items:center}
+.vrow h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.2vw,44px);text-transform:uppercase;line-height:1;transition:color .5s}
+.vrow .cell{position:relative;min-height:66px}
+.vrow .t,.vrow .w{position:absolute;inset:0;display:flex;align-items:center;font-size:clamp(19px,1.8vw,24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.vrow .t{color:#9c9286}
+.vrow .w{color:var(--paper);opacity:0;transform:translateY(18px)}
+.vs.with .vrow .t{opacity:0;transform:translateY(-18px)}
+.vs.with .vrow .w{opacity:1;transform:none}
+.vs.with .vrow h3{color:var(--accent)}
+.vs .vrow:nth-child(2) .t,.vs .vrow:nth-child(2) .w{transition-delay:.05s}
+.vs .vrow:nth-child(3) .t,.vs .vrow:nth-child(3) .w{transition-delay:.1s}
+.vs .vrow:nth-child(4) .t,.vs .vrow:nth-child(4) .w{transition-delay:.15s}
+.vs .vrow:nth-child(5) .t,.vs .vrow:nth-child(5) .w{transition-delay:.2s}
+.vs .vrow:nth-child(6) .t,.vs .vrow:nth-child(6) .w{transition-delay:.25s}
+.vs .meter{margin-top:7vh;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.vs .bar2 span{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vs .bar2 div{height:10px;background:#2a2521;border-radius:10px;margin-top:12px;overflow:hidden}
+.vs .bar2 i{display:block;height:100%;border-radius:10px;background:var(--accent);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:820px){.vrow{grid-template-columns:1fr;gap:10px}.vrow .cell{min-height:96px}.vs .meter{grid-template-columns:1fr}}
+
 @media (max-width:820px){
   .nums{grid-template-columns:1fr 1fr}.num:nth-child(2){border-right:0}.num:nth-child(3){padding-left:0}
   .issues,.cols,.rules,.city-grid,.phases{grid-template-columns:1fr}
@@ -230,7 +288,7 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
   <span class="note hint">← go on, season it</span>
   <div class="name" aria-label="Shehab"><span>S</span><span>H</span><span>E</span><span>H</span><span>A</span><span>B</span></div>
   <div class="hero-row">
-    <p>Chef, you’ve already won the kitchen. This menu, served in nine courses, is about taking that same story from the pass to the screen, and letting it earn on its own.</p>
+    <p>Chef, you’ve already done the hardest part: the food, the title, the restaurant. Two things are still missing, income that works while you cook and a brand as sharp as your plates. Here’s where you are today, and where we’ll be together.</p>
     <span class="scroll">Scroll ↓</span>
   </div>
 </section>
@@ -273,7 +331,7 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <!-- III NUMBERS -->
 <section class="pad">
   <div class="wrap">
-    <div class="course rv">Course III · Where you stand</div>
+    <div class="course rv">Course III · Where you are today</div>
     <h2 class="split">The audience is here. <em>Now let it pay.</em></h2>
     <div class="nums">
       <div class="num rv"><span>Instagram</span><b data-count="97">0</b><p>thousand followers, and the Top Chef win reached over 730K views.</p></div>
@@ -282,6 +340,28 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
       <div class="num rv"><span>Savryn</span><b data-count="5">0</b><p>months to a Time Out Dubai recognition, with a reopening on the way.</p></div>
     </div>
     <p class="src">Figures from public profiles, 3 December 2026.</p>
+  </div>
+</section>
+
+
+<!-- TODAY VS WITH US -->
+<section class="pad vs" id="vs">
+  <div class="wrap">
+    <div class="course rv">Between courses · Today and tomorrow</div>
+    <h2 class="split">Where you are. <em>Where we’ll be.</em></h2>
+    <div class="rv"><div class="switch" id="switch"><span class="knob" id="knob"></span><button class="on" data-m="t">Today</button><button data-m="w">With us</button></div><span class="note hintx">flip it</span></div>
+    <div class="rows">
+      <div class="vrow"><h3>Income</h3><div class="cell"><p class="t">Most of it still depends on you being in the kitchen.</p><p class="w">Brand partners, sponsored episodes and products that earn while you cook, travel or rest.</p></div></div>
+      <div class="vrow"><h3>Branding</h3><div class="cell"><p class="t">A strong name, but each platform looks and sounds a little different.</p><p class="w">One clear identity, from colours and covers to your opening and your voice.</p></div></div>
+      <div class="vrow"><h3>Website</h3><div class="cell"><p class="t">Beautiful, but it shows a security warning and takes no inquiries.</p><p class="w">Secure, in Arabic and English, and bringing in bookings and partners.</p></div></div>
+      <div class="vrow"><h3>Content</h3><div class="cell"><p class="t">Great moments, posted when there’s time.</p><p class="w">A weekly menu of content across TikTok, YouTube and Instagram.</p></div></div>
+      <div class="vrow"><h3>Trips</h3><div class="cell"><p class="t">Bahrain, Beirut, Gouna, shared as memories.</p><p class="w">Every trip planned as a sponsored episode before you land.</p></div></div>
+      <div class="vrow"><h3>Brands</h3><div class="cell"><p class="t">They reach out when they happen to find you.</p><p class="w">A media kit, and partners we approach for you in every city.</p></div></div>
+    </div>
+    <div class="meter">
+      <div class="bar2"><span>Income beyond the kitchen</span><div><i id="m1" style="width:15%"></i></div></div>
+      <div class="bar2"><span>Brand consistency</span><div><i id="m2" style="width:35%"></i></div></div>
+    </div>
   </div>
 </section>
 
@@ -414,8 +494,8 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <section class="cta">
   <div class="wrap">
     <div class="course rv" style="justify-content:center">Service</div>
-    <h2 class="split">Shall we start <em>with the website?</em></h2>
-    <p class="lede rv" style="margin:28px auto 0">A short call to agree on the first month, and your site can be ready before Savryn reopens. Thank you for your time, Chef.</p>
+    <h2 class="split">From today <em>to tomorrow,</em> starting with the website.</h2>
+    <p class="lede rv" style="margin:28px auto 0">You bring the food and the story. We’ll bring the income and the brand around them. A short call to agree on the first month, and your site can be ready before Savryn reopens. Thank you for your time, Chef.</p>
     <div class="sign">— Ayman</div>
   </div>
 </section>
@@ -598,6 +678,22 @@ table.querySelectorAll('.plate').forEach(p => {
   const up = () => { rot = (Math.random() - .5) * 12; p.style.transform = `rotate(${rot}deg)`; };
   p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
 });
+
+
+/* today vs with us */
+const vs = document.getElementById('vs'), sw = document.getElementById('switch'), knob = document.getElementById('knob');
+const btns = sw.querySelectorAll('button');
+const setMode = m => {
+  btns.forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  const on = sw.querySelector('button.on'); knob.style.width = on.offsetWidth + 'px'; knob.style.transform = `translateX(${on.offsetLeft - 6}px)`;
+  vs.classList.toggle('with', m === 'w');
+  document.getElementById('m1').style.width = m === 'w' ? '80%' : '15%';
+  document.getElementById('m2').style.width = m === 'w' ? '90%' : '35%';
+};
+btns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+setMode('t'); addEventListener('resize', () => setMode(vs.classList.contains('with') ? 'w' : 't'));
+let flipped = false;
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !flipped) { flipped = true; setTimeout(() => setMode('w'), 1800); } }), { threshold: .8 }).observe(sw);
 
 onScroll();
 })();
