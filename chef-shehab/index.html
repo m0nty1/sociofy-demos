@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chef Shehab Medhat — A Tasting Menu by Ayman</title>
-<meta name="description" content="A plan in eight courses to turn Chef Shehab Medhat's name into a brand that pays.">
+<meta name="description" content="A tasting menu of ideas for Chef Shehab Medhat, from the kitchen to the screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Permanent+Marker&family=Space+Mono&display=swap" rel="stylesheet">
@@ -122,7 +122,7 @@ h2 em{font-family:var(--serif);font-style:italic;text-transform:none;font-weight
 .screen.on small{opacity:1}
 @keyframes glitch{0%,100%{transform:none}20%{transform:translateX(-4px) skewX(6deg)}40%{transform:translateX(4px)}60%{transform:translateX(-2px) skewX(-4deg)}}
 .issues{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:6vh}
-.flip{perspective:900px;height:200px}
+.flip{perspective:900px;height:220px}
 .flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .flip:hover .in,.flip.open .in{transform:rotateY(180deg)}
 .flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
@@ -207,6 +207,9 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
   .phase + .phase{padding-left:0;border-left:0;border-top:1px solid #cfc5b5;margin-top:24px}
   .plan li{grid-template-columns:50px 1fr}.plan p{grid-column:2;text-align:left}
   .city-panel{position:relative;top:0}
+  .sound{bottom:auto;top:8vh}
+  .reel .cap{right:6vw}
+  .flip{height:250px}.flip .b{font-size:18px;padding:24px}
   .plate{width:180px;padding:18px}.plate h3{font-size:22px}.plate p{font-size:14px}
   .table{height:720px}
   .hero .hint{top:22%;right:8vw}
@@ -223,11 +226,11 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <!-- AMUSE -->
 <section class="hero">
   <canvas id="dust"></canvas>
-  <div class="top"><span>By Ayman</span><span>A tasting menu · Dec 2026</span></div>
-  <span class="note hint">← season the page</span>
+  <div class="top"><span>For Chef Shehab Medhat</span><span>A tasting menu · December 2026</span></div>
+  <span class="note hint">← go on, season it</span>
   <div class="name" aria-label="Shehab"><span>S</span><span>H</span><span>E</span><span>H</span><span>A</span><span>B</span></div>
   <div class="hero-row">
-    <p>From the dish pit in Giza to a Michelin dream in Dubai. Here’s a plan, in eight courses, to turn that name into a brand that pays.</p>
+    <p>Chef, you’ve already won the kitchen. This menu, served in nine courses, is about taking that same story from the pass to the screen, and letting it earn on its own.</p>
     <span class="scroll">Scroll ↓</span>
   </div>
 </section>
@@ -239,15 +242,15 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <!-- I STORY -->
 <section class="story light" id="story">
   <div class="stick">
-    <div class="head"><div class="course">Course I · The story</div><h2 class="split">The best content <em>you own</em></h2></div>
+    <div class="head"><div class="course">Course I · The story</div><h2 class="split">A story made <em>for the screen</em></h2></div>
     <div class="track" id="track">
-      <div class="stop"><b>Age 15</b><p>Washing dishes in a small restaurant in Giza.</p></div>
-      <div class="stop"><b>28 kitchens</b><p>Learning from every chef in Egypt who’d have him.</p></div>
-      <div class="stop"><b>Ghana</b><p>Three years that shaped an African culinary voice.</p></div>
-      <div class="stop"><b>2022</b><p>First Egyptian chef ever at Bocuse d’Or Africa.</p></div>
-      <div class="stop"><b>2025</b><p>Crowned winner of Top Chef Middle East, Season 8.</p></div>
-      <div class="stop hot"><b>2026</b><p>Savryn opens in Dubai. Highly Commended by Time Out within five months.</p></div>
-      <div class="stop"><b>Next</b><p>Every one of these stops is an episode nobody has filmed yet.</p></div>
+      <div class="stop"><b>Age 15</b><p>A first job washing dishes in a small Giza kitchen.</p></div>
+      <div class="stop"><b>28 kitchens</b><p>Twenty-eight restaurants across Egypt, learning from every chef along the way.</p></div>
+      <div class="stop"><b>Ghana</b><p>Three years in West Africa that gave the cooking its own voice.</p></div>
+      <div class="stop"><b>2022</b><p>The first Egyptian chef to compete at Bocuse d’Or Africa.</p></div>
+      <div class="stop"><b>2025</b><p>Winner of Top Chef Middle East, Season 8.</p></div>
+      <div class="stop hot"><b>2026</b><p>Savryn opens in Dubai and is Highly Commended by Time Out within five months.</p></div>
+      <div class="stop"><b>Next</b><p>Each of these chapters is an episode waiting to be filmed.</p></div>
     </div>
     <div class="progress"><i id="prog"></i></div>
   </div>
@@ -256,12 +259,12 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <!-- II REEL -->
 <section class="reel" id="reel">
   <div class="stick">
-    <div class="label">Course II · Keep scrolling</div>
+    <div class="label">Course II · Keep scrolling, Chef</div>
     <div class="frame" id="frame">
       <div class="yt"><div id="player"></div></div>
       <div class="shade"></div>
     </div>
-    <div class="cap"><div class="course">Course II · The reel</div><h2>Your food already <em>performs.</em></h2></div>
+    <div class="cap"><div class="course">Course II · The reel</div><h2>The camera <em>already loves your food.</em></h2></div>
     <button class="sound" id="sound">Sound on</button>
     <a class="vlink" href="https://www.youtube.com/watch?v=y3aEZNdk9E4" target="_blank" rel="noopener">Footage: Savryn feature by Anthony Rahayel on YouTube ↗</a>
   </div>
@@ -271,14 +274,14 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <section class="pad">
   <div class="wrap">
     <div class="course rv">Course III · Where you stand</div>
-    <h2 class="split">A big audience. <em>Untapped income.</em></h2>
+    <h2 class="split">The audience is here. <em>Now let it pay.</em></h2>
     <div class="nums">
-      <div class="num rv"><span>Instagram</span><b data-count="97">0</b><p>thousand followers. The Top Chef post passed 730K views.</p></div>
-      <div class="num rv"><span>TikTok</span><b data-count="27">0</b><p>thousand followers. Under a third of Instagram, no content plan.</p></div>
-      <div class="num rv"><span>YouTube</span><b>Asleep</b><p>An old recipe channel waiting for a second life.</p></div>
-      <div class="num rv"><span>Savryn</span><b data-count="5">0</b><p>months to a Time Out Dubai recognition. Reopening soon.</p></div>
+      <div class="num rv"><span>Instagram</span><b data-count="97">0</b><p>thousand followers, and the Top Chef win reached over 730K views.</p></div>
+      <div class="num rv"><span>TikTok</span><b data-count="27">0</b><p>thousand followers. Plenty of room to grow with a steady plan.</p></div>
+      <div class="num rv"><span>YouTube</span><b>Ready</b><p>An early recipe channel, ready for a second season.</p></div>
+      <div class="num rv"><span>Savryn</span><b data-count="5">0</b><p>months to a Time Out Dubai recognition, with a reopening on the way.</p></div>
     </div>
-    <p class="src">Public profile figures, 3 December 2026.</p>
+    <p class="src">Figures from public profiles, 3 December 2026.</p>
   </div>
 </section>
 
@@ -286,18 +289,18 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <section class="pad light">
   <div class="wrap">
     <div class="course rv">Course IV · The website</div>
-    <h2 class="split">Beautiful. <em>But not working for you.</em></h2>
+    <h2 class="split">Beautifully plated. <em>A few things to fix before service.</em></h2>
     <div class="browser rv">
       <div class="bar"><i></i><i></i><i></i><div class="url"><span class="lock">⚠</span><span id="typed"></span></div></div>
-      <div class="screen" id="screen"><div class="err">This site can’t be reached</div><small>chefshehab.com over https · checked in Chrome, Dec 2026</small></div>
+      <div class="screen" id="screen"><div class="err">This site can’t be reached</div><small>What a visitor sees at https://chefshehab.com · checked in Chrome, Dec 2026</small></div>
     </div>
     <div class="issues">
-      <div class="flip rv"><div class="in"><div class="f"><span>01 · hover or tap</span><h3>The secure link is broken</h3></div><div class="b">Anyone opening https://chefshehab.com gets an error page. It only loads as “Not secure”.</div></div></div>
-      <div class="flip rv"><div class="in"><div class="f"><span>02 · hover or tap</span><h3>Google sees “Home”</h3></div><div class="b">No page title, no description, no share image, and 17 photos without alt text.</div></div></div>
-      <div class="flip rv"><div class="in"><div class="f"><span>03 · hover or tap</span><h3>It doesn’t sell</h3></div><div class="b">No Savryn booking, no collaborations, no press page, no Instagram link.</div></div></div>
-      <div class="flip rv"><div class="in"><div class="f"><span>04 · hover or tap</span><h3>English only</h3></div><div class="b">No Arabic version for a Gulf audience, plus a typo in the Top Chef line.</div></div></div>
+      <div class="flip rv"><div class="in"><div class="f"><span>01 · hover or tap</span><h3>The secure link needs fixing</h3></div><div class="b">The https address shows an error page, and the site only opens marked “Not secure”. Partners clicking your link may never reach it.</div></div></div>
+      <div class="flip rv"><div class="in"><div class="f"><span>02 · hover or tap</span><h3>Google sees “Home”</h3></div><div class="b">The page has no proper title, description or share image, so searches and shared links don’t show your name well.</div></div></div>
+      <div class="flip rv"><div class="in"><div class="f"><span>03 · hover or tap</span><h3>The best work is missing</h3></div><div class="b">There’s no Savryn booking, no collaborations, no press and no Instagram link yet.</div></div></div>
+      <div class="flip rv"><div class="in"><div class="f"><span>04 · hover or tap</span><h3>English only</h3></div><div class="b">An Arabic version would welcome your Gulf audience. There’s also a small typo in the Top Chef line.</div></div></div>
     </div>
-    <p class="fix rv"><b>The fix:</b> same look and feel, secure hosting, proper search setup, and new pages for Savryn, collaborations, press and a media kit for brands. In English and Arabic.</p>
+    <p class="fix rv"><b>The fix:</b> keep the look you love, move it to secure hosting, set it up properly for Google, and add pages for Savryn, collaborations, press and a media kit for brands. In English and Arabic.</p>
   </div>
 </section>
 
@@ -305,13 +308,13 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <section class="pad plan">
   <div class="wrap">
     <div class="course rv">Course V · The menu</div>
-    <h2 class="split">Five things <em>off your plate</em></h2>
+    <h2 class="split">Five things <em>we take off your plate</em></h2>
     <ol>
-      <li class="rv"><span class="n">01</span><h3>Website</h3><p>A secure home that books and sells</p></li>
-      <li class="rv"><span class="n">02</span><h3>Content & income</h3><p>TikTok and YouTube, on a real schedule</p></li>
-      <li class="rv"><span class="n">03</span><h3>Art direction</h3><p>One look people know in a second</p></li>
-      <li class="rv"><span class="n">04</span><h3>Marketing direction</h3><p>Every trip becomes a paid campaign</p></li>
-      <li class="rv"><span class="n">05</span><h3>New income</h3><p>Products and experiences with your name</p></li>
+      <li class="rv"><span class="n">01</span><h3>Website</h3><p>A secure home that takes bookings and inquiries</p></li>
+      <li class="rv"><span class="n">02</span><h3>Content & income</h3><p>TikTok and YouTube on a steady schedule</p></li>
+      <li class="rv"><span class="n">03</span><h3>Art direction</h3><p>A look people recognise in a second</p></li>
+      <li class="rv"><span class="n">04</span><h3>Marketing direction</h3><p>Every trip becomes a sponsored series</p></li>
+      <li class="rv"><span class="n">05</span><h3>New income</h3><p>Products and experiences carrying your name</p></li>
     </ol>
   </div>
 </section>
@@ -320,13 +323,13 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <section class="pad light">
   <div class="wrap">
     <div class="course rv">Course VI · Content & income</div>
-    <h2 class="split">Views grow you. <em>Brands pay you.</em></h2>
+    <h2 class="split">Views build the audience. <em>Partners fund the show.</em></h2>
     <div class="cols">
-      <div class="tilt rv"><div class="tag">TikTok</div><h3>The reach engine</h3><p>Three short videos a week. TikTok’s view-based payouts don’t cover every country, so the money here comes from brand deals and lives.</p></div>
-      <div class="tilt rv"><div class="tag">YouTube</div><h3>The long table</h3><p>Wake the channel with a long episode every two weeks, plus Shorts cut from the same shoot. Income from YouTube ads once eligible, and episode sponsors.</p></div>
-      <div class="tilt rv"><div class="tag">One shoot day</div><h3>Many plates</h3><p>One day of filming becomes a long episode and a week of short clips across every platform.</p></div>
+      <div class="tilt rv"><div class="tag">TikTok</div><h3>The quick bites</h3><p>Three short videos a week to grow the audience. TikTok’s view payouts aren’t offered in every country, so income here comes from brand partnerships and lives.</p></div>
+      <div class="tilt rv"><div class="tag">YouTube</div><h3>The main course</h3><p>A longer episode every two weeks, with Shorts cut from the same shoot. Income from episode sponsors, and from YouTube ads once the channel qualifies.</p></div>
+      <div class="tilt rv"><div class="tag">One shoot day</div><h3>Batch cooking</h3><p>One day of filming becomes a full episode and a week of short clips for every platform.</p></div>
     </div>
-    <div class="series rv"><span>Flavour Trips: one city, one dish</span><span>Street food, chef’s hands</span><span>Inside Savryn</span><span>The 10-minute Top Chef challenge</span></div>
+    <div class="series rv"><span>Flavour Trips: one city, one dish</span><span>Street food, the chef’s way</span><span>Behind the pass at Savryn</span><span>The 10-minute Top Chef challenge</span></div>
   </div>
 </section>
 
@@ -334,8 +337,8 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <section class="pad art" id="art">
   <div class="wrap">
     <div class="course rv">Course VII · Art direction</div>
-    <h2 class="split">“Rules don’t live here” <em>as a look.</em></h2>
-    <p class="lede rv">Pick a colour. Watch the page change. That’s what a consistent identity does to every post.</p>
+    <h2 class="split">“Rules don’t live here,” <em>on every frame.</em></h2>
+    <p class="lede rv">Tap a colour and watch the page change. A consistent look does the same for every post, so people know it’s yours before they read the name.</p>
     <div class="sw rv">
       <button data-c="#e0a23a" style="background:#e0a23a;color:#121010" class="on">Saffron</button>
       <button data-c="#c4553a" style="background:#c4553a;color:#f3ede2">Spice</button>
@@ -343,10 +346,10 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
       <button data-c="#e9d8b8" style="background:#e9d8b8;color:#121010">Cream</button>
     </div>
     <div class="rules">
-      <p class="rv"><b>Cinematic close-ups.</b> Low light, dark backgrounds, like your site.</p>
-      <p class="rv"><b>A signature intro.</b> Two seconds of brush type and a knife sound.</p>
-      <p class="rv"><b>One cover template.</b> Recognisable from across the feed.</p>
-      <p class="rv"><b>Two languages.</b> Arabic and English captions, for the Gulf and the world.</p>
+      <p class="rv"><b>Cinematic close-ups.</b> Low light and dark backgrounds, true to your website.</p>
+      <p class="rv"><b>A signature opening.</b> Two seconds of your brush logo and the sound of the knife.</p>
+      <p class="rv"><b>One cover style.</b> Easy to spot from across the feed.</p>
+      <p class="rv"><b>Two languages.</b> Arabic and English captions, for the Gulf and beyond.</p>
     </div>
   </div>
 </section>
@@ -355,8 +358,8 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <section class="pad" id="cities">
   <div class="wrap">
     <div class="course rv">Course VIII · Marketing direction</div>
-    <h2 class="split">Every trip, <em>a paid campaign</em></h2>
-    <div class="flow rv"><span>A trip</span><i>→</i><span>An episode on the city’s food</span><i>→</i><span>A local brand sponsors it</span><i>→</i><span class="hot">Income + new audience</span></div>
+    <h2 class="split">Every trip, <em>a sponsored episode</em></h2>
+    <div class="flow rv"><span>You travel</span><i>→</i><span>We film the city’s food</span><i>→</i><span>A local brand presents it</span><i>→</i><span class="hot">New income and new fans</span></div>
     <div class="city-grid">
       <ul class="city-list" id="cityList">
         <li data-b="Hotels|Kitchen appliances|Luxury cars" class="on">Dubai</li>
@@ -368,10 +371,10 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
         <li data-b="Resorts|Egyptian products|Banks">Cairo & Gouna</li>
       </ul>
       <div class="city-panel rv">
-        <div class="k">Brands to pitch in</div>
+        <div class="k">Partners to approach in</div>
         <h3 id="cityName">Dubai</h3>
         <ul id="cityBrands"><li>Hotels</li><li>Kitchen appliances</li><li>Luxury cars</li></ul>
-        <p style="margin-top:20px;font-size:16px;color:var(--muted)">Two weeks before each trip, we line up local brands and send the media kit.</p>
+        <p style="margin-top:20px;font-size:16px;color:var(--muted)">Two weeks before each trip, we reach out to local brands with your media kit, so the visit is planned and paid for before you land.</p>
       </div>
     </div>
   </div>
@@ -381,15 +384,15 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <section class="pad light">
   <div class="wrap">
     <div class="course rv">Course IX · New income</div>
-    <h2 class="split">Your name <em>is a product</em></h2>
+    <h2 class="split">Your name, <em>on the menu</em></h2>
     <div class="table rv" id="table">
-      <div class="plate" style="left:4%;top:6%"><h3>Masterclass</h3><p>Paid classes in hotels and online</p></div>
-      <div class="plate" style="left:30%;top:24%"><h3>Chef’s Table</h3><p>Private dinners in every city you visit</p></div>
-      <div class="plate" style="left:58%;top:4%"><h3>Spice blend</h3><p>Ghana meets Egypt, sold online and at Savryn</p></div>
-      <div class="plate" style="left:8%;top:52%"><h3>Cookbook</h3><p>From Giza to Africa, in two languages</p></div>
-      <div class="plate" style="left:40%;top:58%"><h3>Ambassador</h3><p>A yearly deal with a kitchen brand</p></div>
-      <div class="plate" style="left:70%;top:46%"><h3>Ramadan</h3><p>An iftar series with a Gulf sponsor</p></div>
-      <span class="note">drag the plates around</span>
+      <div class="plate" style="left:4%;top:6%"><h3>Masterclass</h3><p>Cooking classes in hotels and online</p></div>
+      <div class="plate" style="left:30%;top:24%"><h3>Chef’s Table</h3><p>Intimate dinners in the cities you visit</p></div>
+      <div class="plate" style="left:58%;top:4%"><h3>Spice blend</h3><p>Ghana meets Egypt, for home cooks and Savryn guests</p></div>
+      <div class="plate" style="left:8%;top:52%"><h3>Cookbook</h3><p>From Giza to Africa, in Arabic and English</p></div>
+      <div class="plate" style="left:40%;top:58%"><h3>Ambassador</h3><p>A yearly partnership with a kitchen brand</p></div>
+      <div class="plate" style="left:70%;top:46%"><h3>Ramadan</h3><p>An iftar series presented by a Gulf brand</p></div>
+      <span class="note">move the plates around</span>
     </div>
   </div>
 </section>
@@ -397,22 +400,22 @@ footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;pa
 <!-- PETIT FOUR -->
 <section class="pad light" style="padding-top:4vh">
   <div class="wrap">
-    <div class="course rv">Petit four · How we work</div>
-    <h2 class="split">Three stages. <em>You stay in the kitchen.</em></h2>
+    <div class="course rv">Petit four · How we’d work together</div>
+    <h2 class="split">Three stages. <em>You stay at the stove.</em></h2>
     <div class="phases">
-      <div class="phase rv"><span>Month 1</span><h3>Set up</h3><p>Fix the website, build the visual identity, the media kit and the content plan.</p></div>
-      <div class="phase rv"><span>Months 2–3</span><h3>Launch</h3><p>Regular posting on TikTok and YouTube. First brand deals signed.</p></div>
-      <div class="phase rv"><span>Month 4 on</span><h3>Grow</h3><p>Gulf city campaigns and products under your name.</p></div>
+      <div class="phase rv"><span>Month 1</span><h3>Set up</h3><p>Fix the website and prepare the visual identity, media kit and content plan.</p></div>
+      <div class="phase rv"><span>Months 2–3</span><h3>Launch</h3><p>Steady posting on TikTok and YouTube, and the first brand partnerships.</p></div>
+      <div class="phase rv"><span>Month 4 on</span><h3>Grow</h3><p>Gulf city series, and products carrying your name.</p></div>
     </div>
-    <p class="lede rv">Pricing is simple, and we’ll walk through it on our call.</p>
+    <p class="lede rv">Pricing is straightforward, and I’d be happy to walk you through it when we talk.</p>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap">
-    <div class="course rv" style="justify-content:center">The bill</div>
-    <h2 class="split">Let’s start <em>with the website.</em></h2>
-    <p class="lede rv" style="margin:28px auto 0">A 20-minute call to agree on month one, and the site is ready before Savryn reopens.</p>
+    <div class="course rv" style="justify-content:center">Service</div>
+    <h2 class="split">Shall we start <em>with the website?</em></h2>
+    <p class="lede rv" style="margin:28px auto 0">A short call to agree on the first month, and your site can be ready before Savryn reopens. Thank you for your time, Chef.</p>
     <div class="sign">— Ayman</div>
   </div>
 </section>
