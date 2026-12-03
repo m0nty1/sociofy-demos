@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشيف شهاب مدحت · منيو تذوّق من أيمن</title>
+<meta name="description" content="منيو تذوّق من الأفكار للشيف شهاب مدحت، من المطبخ للشاشة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121010; --ink2:#1c1917; --paper:#f3ede2; --paper2:#e7dfd0;
+  --accent:#e0a23a; --terra:#c4553a; --muted:#8f857a;
+  --serif:'Newsreader',Georgia,serif; --display:'Anton',Impact,sans-serif;
+  --hand:'Permanent Marker',cursive; --mono:'Space Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--serif);font-size:20px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--accent);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){body,a,button{cursor:none}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:100;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.ring{position:fixed;left:0;top:0;width:44px;height:44px;border:1px solid var(--accent);border-radius:50%;pointer-events:none;z-index:99;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s}
+.ring.big{width:86px;height:86px;background:rgba(224,162,58,.12)}
+@media (hover:none),(pointer:coarse){.cur,.ring{display:none}}
+
+.lang{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;pointer-events:auto}
+/* shared */
+.wrap{max-width:1200px;margin:0 auto;padding:0 6vw}
+section{position:relative}
+.course{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:flex;gap:14px;align-items:center;margin-bottom:28px}
+.course:after{content:"";flex:0 0 60px;height:1px;background:currentColor;opacity:.6}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(52px,8.5vw,132px);line-height:.92;text-transform:uppercase;letter-spacing:-.01em}
+h2 em{font-family:var(--serif);font-style:italic;text-transform:none;font-weight:400;letter-spacing:0;color:var(--accent)}
+.note{font-family:var(--hand);color:var(--terra);font-size:22px;transform:rotate(-3deg);display:inline-block}
+.lede{font-size:clamp(20px,2vw,26px);max-width:640px;color:#cfc6b8;margin-top:28px}
+.light{background:var(--paper);color:var(--ink)}
+.light .lede{color:#4b433b}
+.light .course{color:var(--terra)}
+.pad{padding:18vh 0}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top}
+.split .w span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.split.in .w span{transform:none}
+
+/* hero */
+.hero{height:100svh;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 8vh;overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero .top{position:absolute;top:28px;left:6vw;right:6vw;display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);z-index:2}
+.name{font-family:var(--display);font-size:clamp(96px,24vw,380px);line-height:.8;letter-spacing:-.02em;position:relative;z-index:2;pointer-events:none;user-select:none}
+.name span{display:inline-block;transform:translateY(110%);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.name span:nth-child(2){animation-delay:.06s}.name span:nth-child(3){animation-delay:.12s}.name span:nth-child(4){animation-delay:.18s}.name span:nth-child(5){animation-delay:.24s}.name span:nth-child(6){animation-delay:.3s}
+@keyframes up{to{transform:none}}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-top:22px;position:relative;z-index:2;pointer-events:none;flex-wrap:wrap}
+.hero-row p{max-width:520px;font-size:clamp(19px,1.8vw,24px);color:#d8cfc2;opacity:0;animation:fade 1s .7s forwards}
+.hero .hint{position:absolute;right:6vw;top:38%;z-index:2;opacity:0;animation:fade 1s 1.3s forwards;pointer-events:none}
+@keyframes fade{to{opacity:1}}
+.scroll{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;opacity:0;animation:fade 1s 1s forwards}
+
+/* marquee */
+.marq{background:var(--accent);color:var(--ink);overflow:hidden;white-space:nowrap;padding:16px 0;font-family:var(--display);font-size:clamp(28px,4vw,52px);text-transform:uppercase}
+.marq div{display:inline-block;animation:mq 22s linear infinite}
+.marq span{margin:0 28px}
+.marq i{font-family:var(--serif);font-style:italic;text-transform:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* story horizontal */
+.story{height:400vh}
+.story .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.story .head{padding:0 6vw;margin-bottom:5vh}
+.track{display:flex;gap:4vw;padding:0 6vw;will-change:transform}
+.stop{flex:0 0 min(420px,78vw);border-top:2px solid var(--ink);padding-top:22px;position:relative}
+.stop:before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.stop.hot:before{background:var(--terra)}
+.stop b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(54px,6vw,86px);line-height:1;margin-bottom:10px}
+.stop.hot b{color:var(--terra)}
+.stop p{font-size:21px;color:#4b433b;max-width:360px}
+.progress{position:absolute;left:6vw;right:6vw;bottom:7vh;height:2px;background:var(--paper2)}
+.progress i{display:block;height:100%;width:0;background:var(--terra)}
+
+/* video */
+.reel{height:260vh;background:var(--ink)}
+.reel .stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.frame{position:relative;width:100%;height:100%;overflow:hidden;clip-path:inset(var(--ci,22%) var(--cx,26%) round var(--cr,28px));will-change:clip-path}
+.frame .yt{position:absolute;top:50%;left:50%;width:177.78vh;min-width:100%;height:56.25vw;min-height:100%;transform:translate(-50%,-50%) scale(var(--zs,1.25));pointer-events:none}
+.frame .yt iframe,.frame .yt div{width:100%;height:100%;border:0}
+.frame .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,16,.05),rgba(18,16,16,.55))}
+
+/* today vs with us */
+.vs{background:var(--ink2)}
+.switch{display:inline-flex;margin-top:6vh;background:#2a2521;border-radius:60px;padding:6px;position:relative;user-select:none;touch-action:manipulation}
+.switch button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:16px 30px;border-radius:60px;transition:color .4s}
+.switch button.on{color:var(--ink)}
+.switch .knob{position:absolute;top:6px;bottom:6px;left:6px;border-radius:60px;background:var(--accent);transition:transform .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1)}
+.vs .hintx{margin-left:18px;vertical-align:middle}
+.rows{margin-top:6vh;border-top:1px solid #3a332d}
+.vrow{display:grid;grid-template-columns:220px 1fr;gap:30px;padding:28px 0;border-bottom:1px solid #3a332d;align-items:center}
+.vrow h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.2vw,44px);text-transform:uppercase;line-height:1;transition:color .5s}
+.vrow .cell{position:relative;min-height:66px}
+.vrow .t,.vrow .w{position:absolute;inset:0;display:flex;align-items:center;font-size:clamp(19px,1.8vw,24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.vrow .t{color:#9c9286}
+.vrow .w{color:var(--paper);opacity:0;transform:translateY(18px)}
+.vs.with .vrow .t{opacity:0;transform:translateY(-18px)}
+.vs.with .vrow .w{opacity:1;transform:none}
+.vs.with .vrow h3{color:var(--accent)}
+.vs .vrow:nth-child(2) .t,.vs .vrow:nth-child(2) .w{transition-delay:.05s}
+.vs .vrow:nth-child(3) .t,.vs .vrow:nth-child(3) .w{transition-delay:.1s}
+.vs .vrow:nth-child(4) .t,.vs .vrow:nth-child(4) .w{transition-delay:.15s}
+.vs .vrow:nth-child(5) .t,.vs .vrow:nth-child(5) .w{transition-delay:.2s}
+.vs .vrow:nth-child(6) .t,.vs .vrow:nth-child(6) .w{transition-delay:.25s}
+.vs .meter{margin-top:7vh;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.vs .bar2 span{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vs .bar2 div{height:10px;background:#2a2521;border-radius:10px;margin-top:12px;overflow:hidden}
+.vs .bar2 i{display:block;height:100%;border-radius:10px;background:var(--accent);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:820px){.vrow{grid-template-columns:1fr;gap:10px}.vrow .cell{min-height:96px}.vs .meter{grid-template-columns:1fr}}
+
+@media (max-width:820px){.frame .shade{background:linear-gradient(180deg,rgba(18,16,16,.1),rgba(18,16,16,.8))}}
+.reel .cap{position:absolute;left:6vw;bottom:9vh;z-index:3;max-width:760px;opacity:var(--co,0);transform:translateY(calc((1 - var(--co,0))*40px))}
+.reel .cap h2{font-size:clamp(46px,5.2vw,92px)}
+@media (min-width:821px){.reel .cap{max-width:30vw;bottom:auto;top:50%;transform:translateY(calc(-50% + (1 - var(--co,0))*40px))}}
+.sound{position:absolute;right:6vw;bottom:9vh;z-index:4;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;background:var(--paper);color:var(--ink);border:0;border-radius:40px;padding:14px 22px;opacity:var(--co,0)}
+.reel .label{position:absolute;top:12vh;left:0;right:0;text-align:center;z-index:3;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);opacity:calc(1 - var(--co,0))}
+.vlink{position:absolute;left:6vw;bottom:4vh;z-index:3;font-family:var(--mono);font-size:11px;color:var(--muted);opacity:var(--co,0)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:9vh;border-top:1px solid #3a332d}
+.num{padding:34px 24px 10px 0;border-right:1px solid #3a332d}
+.num:last-child{border-right:0}
+.num + .num{padding-left:24px}
+.num b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(56px,7vw,104px);line-height:1;color:var(--accent)}
+.num span{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.num p{font-size:18px;color:#bdb3a6;margin-top:10px}
+.src{font-family:var(--mono);font-size:11px;color:#6d645b;margin-top:26px}
+
+/* website */
+.browser{margin-top:8vh;border:1px solid #cfc5b5;border-radius:16px;overflow:hidden;background:#fbf8f2;max-width:900px}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #e3dacb;font-family:var(--mono);font-size:14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#d8cfc0}
+.url{flex:1;background:var(--paper2);border-radius:30px;padding:8px 16px;margin-left:10px;white-space:nowrap;overflow:hidden}
+.url .lock{color:var(--terra);margin-right:6px}
+.screen{padding:54px 28px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
+.screen .err{font-family:var(--display);font-size:clamp(34px,5vw,58px);text-transform:uppercase;opacity:0;transition:opacity .4s}
+.screen.on .err{opacity:1;animation:glitch .5s 2}
+.screen small{font-family:var(--mono);color:#8a8076;font-size:13px;opacity:0;transition:opacity .4s .3s}
+.screen.on small{opacity:1}
+@keyframes glitch{0%,100%{transform:none}20%{transform:translateX(-4px) skewX(6deg)}40%{transform:translateX(4px)}60%{transform:translateX(-2px) skewX(-4deg)}}
+.issues{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:6vh}
+.flip{perspective:900px;height:220px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip:hover .in,.flip.open .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.flip .f{background:var(--ink);color:var(--paper)}
+.flip .f h3{font-family:var(--display);font-weight:400;font-size:38px;text-transform:uppercase;line-height:1}
+.flip .f span{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.flip .b{background:var(--terra);color:var(--paper);transform:rotateY(180deg);font-size:20px}
+.fix{margin-top:7vh;font-size:clamp(22px,2.4vw,30px);max-width:820px}
+.fix b{color:var(--terra);font-weight:500}
+
+/* plan */
+.plan ol{list-style:none;margin-top:8vh;border-top:1px solid #3a332d}
+.plan li{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:20px;padding:26px 0;border-bottom:1px solid #3a332d;position:relative;overflow:hidden}
+.plan li:before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:0}
+.plan li:hover:before,.plan li.tap:before{transform:scaleY(1)}
+.plan li > *{position:relative;z-index:1;transition:color .3s}
+.plan li:hover > *,.plan li.tap > *{color:var(--ink)}
+.plan .n{font-family:var(--mono);color:var(--muted)}
+.plan h3{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.6vw,64px);text-transform:uppercase;line-height:1}
+.plan p{font-size:19px;color:#bdb3a6;text-align:right;max-width:330px}
+
+/* content */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8vh}
+.tilt{background:var(--paper2);border-radius:20px;padding:34px;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+.tilt .tag{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.tilt h3{font-family:var(--display);font-weight:400;font-size:42px;text-transform:uppercase;line-height:1;margin:16px 0 14px}
+.tilt p{color:#4b433b;font-size:19px}
+.series{margin-top:5vh;display:flex;flex-wrap:wrap;gap:12px}
+.series span{border:1.5px solid var(--ink);border-radius:40px;padding:10px 20px;font-size:19px;transition:background .3s,color .3s}
+.series span:hover{background:var(--ink);color:var(--paper)}
+
+/* art */
+.art{transition:background .6s}
+.sw{display:flex;gap:16px;margin-top:7vh;flex-wrap:wrap}
+.sw button{width:120px;height:160px;border-radius:16px;border:0;display:flex;align-items:flex-end;padding:14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.sw button:hover,.sw button.on{transform:translateY(-14px) rotate(-2deg)}
+.rules{margin-top:7vh;display:grid;grid-template-columns:repeat(2,1fr);gap:0 50px}
+.rules p{padding:20px 0;border-bottom:1px solid #3a332d;font-size:21px;color:#cfc6b8}
+.rules b{color:var(--accent);font-weight:500}
+
+/* cities */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:6vh;font-family:var(--mono);font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.flow span{border:1px solid #5a5148;border-radius:40px;padding:10px 18px}
+.flow span.hot{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.flow i{color:var(--accent);font-style:normal}
+.city-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:8vh;align-items:start}
+.city-list{list-style:none}
+.city-list li{font-family:var(--display);font-size:clamp(40px,5.5vw,78px);line-height:1.08;text-transform:uppercase;color:#4a423b;transition:color .3s,transform .4s cubic-bezier(.2,.7,.2,1);padding-left:0}
+.city-list li.on{color:var(--paper);transform:translateX(18px)}
+.city-panel{position:sticky;top:20vh;border:1px solid #3a332d;border-radius:20px;padding:36px;min-height:260px}
+.city-panel .k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.city-panel h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:44px;color:var(--accent);margin:10px 0 16px}
+.city-panel ul{list-style:none}
+.city-panel li{font-size:22px;padding:8px 0;border-bottom:1px dashed #3a332d}
+
+/* ideas drag */
+.table{position:relative;height:620px;margin-top:6vh;border-radius:24px;background:var(--paper2);overflow:hidden;touch-action:none}
+.plate{position:absolute;width:250px;padding:26px;border-radius:50% 50% 46% 54%/52% 48% 52% 48%;aspect-ratio:1;background:#fbf8f2;box-shadow:0 18px 40px rgba(18,16,16,.14),inset 0 0 0 10px #f1eadf;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:grab;user-select:none;touch-action:none;transition:box-shadow .2s}
+.plate:active{cursor:grabbing;box-shadow:0 30px 60px rgba(18,16,16,.25),inset 0 0 0 10px #f1eadf}
+.plate h3{font-family:var(--display);font-weight:400;font-size:28px;text-transform:uppercase;line-height:1;margin-bottom:8px;color:var(--ink)}
+.plate p{font-size:16px;color:#5a5148;line-height:1.35}
+.table .note{position:absolute;right:30px;bottom:24px}
+
+/* how */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8vh;border-top:2px solid var(--ink)}
+.phase{padding:28px 26px 0 0}
+.phase + .phase{padding-left:26px;border-left:1px solid #cfc5b5}
+.phase span{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra)}
+.phase h3{font-family:var(--display);font-weight:400;font-size:46px;text-transform:uppercase;margin:12px 0}
+.phase p{color:#4b433b;font-size:19px}
+
+/* cta */
+.cta{min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden}
+.cta h2{font-size:clamp(64px,13vw,210px)}
+.btn{display:inline-block;margin-top:6vh;background:var(--accent);color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:14px;letter-spacing:.16em;text-transform:uppercase;padding:26px 44px;border-radius:60px;will-change:transform}
+.sign{margin-top:7vh;font-family:var(--hand);font-size:26px;color:var(--accent)}
+footer{font-family:var(--mono);font-size:11px;color:#6d645b;text-align:center;padding:30px}
+
+
+/* today vs with us */
+.vs{background:var(--ink2)}
+.switch{display:inline-flex;margin-top:6vh;background:#2a2521;border-radius:60px;padding:6px;position:relative;user-select:none;touch-action:manipulation}
+.switch button{position:relative;z-index:1;border:0;background:none;color:var(--muted);font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:16px 30px;border-radius:60px;transition:color .4s}
+.switch button.on{color:var(--ink)}
+.switch .knob{position:absolute;top:6px;bottom:6px;left:6px;border-radius:60px;background:var(--accent);transition:transform .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1)}
+.vs .hintx{margin-left:18px;vertical-align:middle}
+.rows{margin-top:6vh;border-top:1px solid #3a332d}
+.vrow{display:grid;grid-template-columns:220px 1fr;gap:30px;padding:28px 0;border-bottom:1px solid #3a332d;align-items:center}
+.vrow h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,3.2vw,44px);text-transform:uppercase;line-height:1;transition:color .5s}
+.vrow .cell{position:relative;min-height:66px}
+.vrow .t,.vrow .w{position:absolute;inset:0;display:flex;align-items:center;font-size:clamp(19px,1.8vw,24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.vrow .t{color:#9c9286}
+.vrow .w{color:var(--paper);opacity:0;transform:translateY(18px)}
+.vs.with .vrow .t{opacity:0;transform:translateY(-18px)}
+.vs.with .vrow .w{opacity:1;transform:none}
+.vs.with .vrow h3{color:var(--accent)}
+.vs .vrow:nth-child(2) .t,.vs .vrow:nth-child(2) .w{transition-delay:.05s}
+.vs .vrow:nth-child(3) .t,.vs .vrow:nth-child(3) .w{transition-delay:.1s}
+.vs .vrow:nth-child(4) .t,.vs .vrow:nth-child(4) .w{transition-delay:.15s}
+.vs .vrow:nth-child(5) .t,.vs .vrow:nth-child(5) .w{transition-delay:.2s}
+.vs .vrow:nth-child(6) .t,.vs .vrow:nth-child(6) .w{transition-delay:.25s}
+.vs .meter{margin-top:7vh;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.vs .bar2 span{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vs .bar2 div{height:10px;background:#2a2521;border-radius:10px;margin-top:12px;overflow:hidden}
+.vs .bar2 i{display:block;height:100%;border-radius:10px;background:var(--accent);transition:width 1s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:820px){.vrow{grid-template-columns:1fr;gap:10px}.vrow .cell{min-height:96px}.vs .meter{grid-template-columns:1fr}}
+
+@media (max-width:820px){
+  .nums{grid-template-columns:1fr 1fr}.num:nth-child(2){border-right:0}.num:nth-child(3){padding-left:0}
+  .issues,.cols,.rules,.city-grid,.phases{grid-template-columns:1fr}
+  .phase + .phase{padding-left:0;border-left:0;border-top:1px solid #cfc5b5;margin-top:24px}
+  .plan li{grid-template-columns:50px 1fr}.plan p{grid-column:2;text-align:left}
+  .city-panel{position:relative;top:0}
+  .sound{bottom:auto;top:8vh}
+  .reel .cap{right:6vw}
+  .flip{height:250px}.flip .b{font-size:18px;padding:24px}
+  .plate{width:180px;padding:18px}.plate h3{font-size:22px}.plate p{font-size:14px}
+  .table{height:720px}
+  .hero .hint{top:22%;right:8vw}
+}
+
+/* Arabic / RTL */
+:root{--serif:'Cairo',Tahoma,sans-serif;--display:'Lalezar','Cairo',sans-serif;--hand:'Aref Ruqaa',serif}
+*{letter-spacing:0!important}
+body{font-size:19px;line-height:1.8}
+h2{line-height:1.15}
+h2 em,.city-panel h3{font-family:'Aref Ruqaa',serif;font-style:normal}
+.name{line-height:1.05;font-size:clamp(110px,26vw,400px)}
+.name span{display:inline-block}
+.hero .hint{right:auto;left:6vw}
+.course,.num span,.scroll,.hero .top,.flow,.switch button,.phase span,.tilt .tag,.flip .f span,.city-panel .k,.reel .label,.btn{font-family:'Cairo',sans-serif;font-weight:600}
+.course{font-size:15px}
+.reel .cap{left:auto;right:6vw}
+.sound{right:auto;left:6vw;font-family:'Cairo',sans-serif;font-size:15px}
+.vlink{left:auto;right:6vw;font-family:'Cairo',sans-serif;font-size:12px}
+.marq{direction:ltr}
+.num{padding:34px 0 10px 24px;border-right:0;border-left:1px solid #3a332d}
+.num:last-child{border-left:0}
+.num + .num{padding-right:24px}
+.plan p{text-align:left}
+.city-list li.on{transform:translateX(-18px)}
+.stop{padding-left:0}
+.stop:before{left:auto;right:0}
+.phase{padding:28px 0 0 26px}
+.phase + .phase{padding-right:26px;border-left:0;border-right:1px solid #cfc5b5}
+.table .note{right:auto;left:30px}
+.vs .hintx{margin-left:0;margin-right:18px}
+.flip .b{font-size:19px;line-height:1.7}
+.vrow .t,.vrow .w{line-height:1.6}
+.series span,.rules p,.tilt p,.phase p,.plan p{line-height:1.7}
+@media (max-width:820px){.plan p{text-align:right}.phase + .phase{padding-right:0;border-right:0}.num{border-left:0}.num:nth-child(odd){border-left:1px solid #3a332d}.num:nth-child(3){padding-right:0}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv,.split .w span,.name span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="cur"></div><div class="ring"></div>
+
+<!-- AMUSE -->
+<section class="hero">
+  <canvas id="dust"></canvas>
+  <div class="top"><span>للشيف شهاب مدحت</span><span><a class="lang" href="../" hreflang="en" lang="en">English</a> · منيو تذوّق · ديسمبر 2026</span></div>
+  <span class="note hint">جرّب تتبّلها →</span>
+  <div class="name" aria-label="شهاب"><span>شهاب</span></div>
+  <div class="hero-row">
+    <p>يا شيف، إنت عملت أصعب حاجة خلاص: الأكل، واللقب، والمطعم. فاضل حاجتين بس، دخل بيشتغل وإنت بتطبخ، وبراند في نفس مستوى أطباقك. هنا هتشوف إنت فين النهارده، ومعانا هنوصل لفين.</p>
+    <span class="scroll">انزل ↓</span>
+  </div>
+</section>
+
+<div class="marq"><div>
+  <span>Rules don’t live here</span><span><i>—</i></span><span>بطل توب شيف 8</span><span><i>—</i></span><span>Savryn، دبي</span><span><i>—</i></span><span>Rules don’t live here</span><span><i>—</i></span><span>بطل توب شيف 8</span><span><i>—</i></span><span>Savryn، دبي</span><span><i>—</i></span>
+</div></div>
+
+<!-- I STORY -->
+<section class="story light" id="story">
+  <div class="stick">
+    <div class="head"><div class="course">الطبق الأول · الحكاية</div><h2 class="split">حكاية معمولة <em>للشاشة</em></h2></div>
+    <div class="track" id="track">
+      <div class="stop"><b>15 سنة</b><p>أول شغل، غسيل أطباق في مطبخ صغير في الجيزة.</p></div>
+      <div class="stop"><b>28 مطعم</b><p>في مصر كلها، بيتعلّم من كل شيف قابله.</p></div>
+      <div class="stop"><b>غانا</b><p>تلات سنين في غرب أفريقيا عملوا لأكله صوت خاص بيه.</p></div>
+      <div class="stop"><b>2022</b><p>أول شيف مصري ينافس في Bocuse d’Or Africa.</p></div>
+      <div class="stop"><b>2025</b><p>بطل توب شيف الشرق الأوسط، الموسم التامن.</p></div>
+      <div class="stop hot"><b>2026</b><p>Savryn بيفتح في دبي، وياخد Highly Commended من Time Out في خمس شهور.</p></div>
+      <div class="stop"><b>الجاي</b><p>كل محطة من دول حلقة لسه مستنية تتصوّر.</p></div>
+    </div>
+    <div class="progress"><i id="prog"></i></div>
+  </div>
+</section>
+
+<!-- II REEL -->
+<section class="reel" id="reel">
+  <div class="stick">
+    <div class="label">الطبق التاني · كمّل نزول يا شيف</div>
+    <div class="frame" id="frame">
+      <div class="yt"><div id="player"></div></div>
+      <div class="shade"></div>
+    </div>
+    <div class="cap"><div class="course">الطبق التاني · الفيديو</div><h2>الكاميرا <em>بتحب أكلك من الأول.</em></h2></div>
+    <button class="sound" id="sound">شغّل الصوت</button>
+    <a class="vlink" href="https://www.youtube.com/watch?v=y3aEZNdk9E4" target="_blank" rel="noopener">الفيديو: تقرير Anthony Rahayel عن Savryn على يوتيوب ↗</a>
+  </div>
+</section>
+
+<!-- III NUMBERS -->
+<section class="pad">
+  <div class="wrap">
+    <div class="course rv">الطبق التالت · إنت فين النهارده</div>
+    <h2 class="split">الجمهور موجود. <em>فاضل يجيب فلوس.</em></h2>
+    <div class="nums">
+      <div class="num rv"><span>إنستجرام</span><b data-count="97">0</b><p>ألف متابع، وفيديو الفوز بتوب شيف عدّى 730 ألف مشاهدة.</p></div>
+      <div class="num rv"><span>تيك توك</span><b data-count="27">0</b><p>ألف متابع، وفيه مساحة كبيرة يكبر لو فيه خطة ثابتة.</p></div>
+      <div class="num rv"><span>يوتيوب</span><b>جاهز</b><p>قناة وصفات قديمة، جاهزة لموسم تاني.</p></div>
+      <div class="num rv"><span>Savryn</span><b data-count="5">0</b><p>شهور لحد تكريم Time Out دبي، وافتتاح جديد في السكة.</p></div>
+    </div>
+    <p class="src">الأرقام من الصفحات العامة، 3 ديسمبر 2026.</p>
+  </div>
+</section>
+
+<!-- TODAY VS WITH US -->
+<section class="pad vs" id="vs">
+  <div class="wrap">
+    <div class="course rv">بين الأطباق · النهارده وبكرة</div>
+    <h2 class="split">إنت فين. <em>ومعانا هتبقى فين.</em></h2>
+    <div class="rv"><div class="switch" id="switch"><span class="knob" id="knob"></span><button class="on" data-m="t">النهارده</button><button data-m="w">معانا</button></div><span class="note hintx">اقلبها</span></div>
+    <div class="rows">
+      <div class="vrow"><h3>الدخل</h3><div class="cell"><p class="t">معظمه لسه مربوط بإنك تكون في المطبخ.</p><p class="w">براندات، وحلقات برعاية، ومنتجات بتجيب فلوس وإنت بتطبخ أو مسافر أو مرتاح.</p></div></div>
+      <div class="vrow"><h3>البراند</h3><div class="cell"><p class="t">اسم قوي، بس كل منصة شكلها وصوتها مختلف شوية.</p><p class="w">هوية واحدة واضحة، من الألوان والغلافات لحد المقدمة وطريقة كلامك.</p></div></div>
+      <div class="vrow"><h3>الموقع</h3><div class="cell"><p class="t">حلو، بس بيطلع تحذير أمان ومش بيستقبل طلبات.</p><p class="w">آمن، عربي وإنجليزي، وبيجيبلك حجوزات وشركاء.</p></div></div>
+      <div class="vrow"><h3>المحتوى</h3><div class="cell"><p class="t">لحظات حلوة بتتنزل لما يبقى فيه وقت.</p><p class="w">منيو محتوى كل أسبوع على تيك توك ويوتيوب وإنستجرام.</p></div></div>
+      <div class="vrow"><h3>السفر</h3><div class="cell"><p class="t">البحرين وبيروت والجونة، بتتنزل كذكريات.</p><p class="w">كل سفرية متخططة كحلقة برعاية قبل ما توصل.</p></div></div>
+      <div class="vrow"><h3>البراندات</h3><div class="cell"><p class="t">بيكلموك لما يصادفوك.</p><p class="w">Media Kit جاهز، وإحنا اللي بنكلّم الشركاء بدالك في كل مدينة.</p></div></div>
+    </div>
+    <div class="meter">
+      <div class="bar2"><span>دخل برة المطبخ</span><div><i id="m1" style="width:15%"></i></div></div>
+      <div class="bar2"><span>ثبات البراند</span><div><i id="m2" style="width:35%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- IV WEBSITE -->
+<section class="pad light">
+  <div class="wrap">
+    <div class="course rv">الطبق الرابع · الموقع</div>
+    <h2 class="split">متقدّم حلو. <em>بس محتاج كام لمسة قبل السيرفيس.</em></h2>
+    <div class="browser rv" dir="ltr">
+      <div class="bar"><i></i><i></i><i></i><div class="url"><span class="lock">⚠</span><span id="typed"></span></div></div>
+      <div class="screen" id="screen" dir="rtl"><div class="err">الموقع مش بيفتح</div><small>اللي بيظهر لأي حد يفتح https://chefshehab.com · على كروم، ديسمبر 2026</small></div>
+    </div>
+    <div class="issues">
+      <div class="flip rv"><div class="in"><div class="f"><span>01 · قف عليها أو المسها</span><h3>اللينك الآمن محتاج يتظبط</h3></div><div class="b">عنوان https بيطلع صفحة خطأ، والموقع بيفتح بس ومكتوب جنبه «Not secure». ممكن شريك يدوس على اللينك وماوصلش خالص.</div></div></div>
+      <div class="flip rv"><div class="in"><div class="f"><span>02 · قف عليها أو المسها</span><h3>جوجل شايفه «Home»</h3></div><div class="b">الصفحة من غير عنوان ولا وصف ولا صورة مشاركة، فاسمك مش بيبان كويس في البحث ولا لما حد يبعت اللينك.</div></div></div>
+      <div class="flip rv"><div class="in"><div class="f"><span>03 · قف عليها أو المسها</span><h3>أحلى شغلك مش موجود</h3></div><div class="b">مفيش حجز Savryn، ولا التعاونات، ولا الصحافة، ولا لينك إنستجرام.</div></div></div>
+      <div class="flip rv"><div class="in"><div class="f"><span>04 · قف عليها أو المسها</span><h3>إنجليزي بس</h3></div><div class="b">نسخة عربي هتقرّبك من جمهور الخليج. وفيه كمان غلطة كتابة صغيرة في سطر توب شيف.</div></div></div>
+    </div>
+    <p class="fix rv"><b>الحل:</b> نحافظ على الشكل اللي بتحبه، وننقله لاستضافة آمنة، ونظبطه لجوجل، ونضيف صفحات لـ Savryn والتعاونات والصحافة وMedia Kit للبراندات. بالعربي والإنجليزي.</p>
+  </div>
+</section>
+
+<!-- V PLAN -->
+<section class="pad plan">
+  <div class="wrap">
+    <div class="course rv">الطبق الخامس · المنيو</div>
+    <h2 class="split">خمس حاجات <em>هنشيلها عنك</em></h2>
+    <ol>
+      <li class="rv"><span class="n">01</span><h3>الموقع</h3><p>بيت آمن بياخد حجوزات وطلبات</p></li>
+      <li class="rv"><span class="n">02</span><h3>المحتوى والدخل</h3><p>تيك توك ويوتيوب بمواعيد ثابتة</p></li>
+      <li class="rv"><span class="n">03</span><h3>الـ Art Direction</h3><p>شكل الناس تعرفه من أول ثانية</p></li>
+      <li class="rv"><span class="n">04</span><h3>الـ Marketing Direction</h3><p>كل سفرية تبقى سلسلة برعاية</p></li>
+      <li class="rv"><span class="n">05</span><h3>دخل جديد</h3><p>منتجات وتجارب شايلة اسمك</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- VI CONTENT -->
+<section class="pad light">
+  <div class="wrap">
+    <div class="course rv">الطبق السادس · المحتوى والدخل</div>
+    <h2 class="split">المشاهدات بتكبّر الجمهور. <em>والشركاء بيموّلوا البرنامج.</em></h2>
+    <div class="cols">
+      <div class="tilt rv"><div class="tag">تيك توك</div><h3>اللقمة السريعة</h3><p>تلات فيديوهات قصيرة في الأسبوع علشان الجمهور يكبر. فلوس المشاهدات على تيك توك مش متاحة في كل الدول، فالدخل هنا من البراندات واللايفات.</p></div>
+      <div class="tilt rv"><div class="tag">يوتيوب</div><h3>الطبق الرئيسي</h3><p>حلقة طويلة كل أسبوعين، ومنها Shorts من نفس التصوير. الدخل من رعاة الحلقات، ومن إعلانات يوتيوب لما القناة تتأهل.</p></div>
+      <div class="tilt rv"><div class="tag">يوم تصوير واحد</div><h3>طبخة كبيرة</h3><p>يوم تصوير واحد يطلع منه حلقة كاملة وفيديوهات قصيرة تكفي أسبوع على كل المنصات.</p></div>
+    </div>
+    <div class="series rv"><span>رحلة نكهة: مدينة وطبق</span><span>أكل الشارع بإيد شيف</span><span>ورا الكواليس في Savryn</span><span>تحدي توب شيف في 10 دقايق</span></div>
+  </div>
+</section>
+
+<!-- VII ART -->
+<section class="pad art" id="art">
+  <div class="wrap">
+    <div class="course rv">الطبق السابع · الـ Art Direction</div>
+    <h2 class="split"><bdi dir="ltr">“Rules don’t live here”</bdi> <em>في كل كادر.</em></h2>
+    <p class="lede rv">دوس على لون وشوف الصفحة بتتغير إزاي. الشكل الثابت بيعمل كده في كل بوست، الناس تعرف إنه بتاعك قبل ما تقرا الاسم.</p>
+    <div class="sw rv">
+      <button data-c="#e0a23a" style="background:#e0a23a;color:#121010" class="on">زعفران</button>
+      <button data-c="#c4553a" style="background:#c4553a;color:#f3ede2">توابل</button>
+      <button data-c="#8fa36b" style="background:#8fa36b;color:#121010">أعشاب</button>
+      <button data-c="#e9d8b8" style="background:#e9d8b8;color:#121010">كريمة</button>
+    </div>
+    <div class="rules">
+      <p class="rv"><b>لقطات سينمائية قريبة.</b> إضاءة واطية وخلفيات سودا، زي موقعك بالظبط.</p>
+      <p class="rv"><b>مقدمة بتوقيعك.</b> ثانيتين بلوجو الفرشاة وصوت السكينة.</p>
+      <p class="rv"><b>شكل واحد للغلافات.</b> تتعرف من بعيد وسط الفيد.</p>
+      <p class="rv"><b>لغتين.</b> كابشن عربي وإنجليزي، للخليج وللعالم.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIII CITIES -->
+<section class="pad" id="cities">
+  <div class="wrap">
+    <div class="course rv">الطبق التامن · الـ Marketing Direction</div>
+    <h2 class="split">كل سفرية <em>حلقة برعاية</em></h2>
+    <div class="flow rv"><span>إنت بتسافر</span><i>←</i><span>بنصوّر أكل المدينة</span><i>←</i><span>براند من المدينة بيقدّمها</span><i>←</i><span class="hot">دخل جديد وجمهور جديد</span></div>
+    <div class="city-grid">
+      <ul class="city-list" id="cityList">
+        <li data-b="فنادق|أجهزة مطبخ|عربيات فخمة" class="on">دبي</li>
+        <li data-b="سوبرماركت|ماركات أكل|تطبيقات توصيل">الرياض</li>
+        <li data-b="ماركات أكل|سلاسل قهوة|تطبيقات توصيل">جدة</li>
+        <li data-b="فنادق|سهرات فاين داينينج|هيئات سياحة">المنامة</li>
+        <li data-b="فنادق|سياحة|مهرجانات أكل">الدوحة</li>
+        <li data-b="مطاعم|ماركات أكل محلية|مولات">الكويت</li>
+        <li data-b="منتجعات|منتجات مصرية|بنوك">القاهرة والجونة</li>
+      </ul>
+      <div class="city-panel rv">
+        <div class="k">شركاء نكلّمهم في</div>
+        <h3 id="cityName">دبي</h3>
+        <ul id="cityBrands"><li>فنادق</li><li>أجهزة مطبخ</li><li>عربيات فخمة</li></ul>
+        <p style="margin-top:20px;font-size:16px;color:var(--muted)">قبل كل سفرية بأسبوعين بنكلّم براندات المدينة ومعانا الـ Media Kit بتاعك، فالزيارة تبقى متخططة ومدفوعة قبل ما توصل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IX IDEAS -->
+<section class="pad light">
+  <div class="wrap">
+    <div class="course rv">الطبق التاسع · دخل جديد</div>
+    <h2 class="split">اسمك <em>على المنيو</em></h2>
+    <div class="table rv" id="table">
+      <div class="plate" style="left:4%;top:6%"><h3>ماستر كلاس</h3><p>ورش طبخ في الفنادق وأونلاين</p></div>
+      <div class="plate" style="left:30%;top:24%"><h3>Chef’s Table</h3><p>عشاوات خاصة في المدن اللي بتزورها</p></div>
+      <div class="plate" style="left:58%;top:4%"><h3>خلطة توابل</h3><p>غانا مع مصر، للبيوت ولضيوف Savryn</p></div>
+      <div class="plate" style="left:8%;top:52%"><h3>كتاب وصفات</h3><p>من الجيزة لأفريقيا، عربي وإنجليزي</p></div>
+      <div class="plate" style="left:40%;top:58%"><h3>سفير براند</h3><p>شراكة سنوية مع براند أدوات مطبخ</p></div>
+      <div class="plate" style="left:70%;top:46%"><h3>رمضان</h3><p>سلسلة فطار برعاية براند خليجي</p></div>
+      <span class="note">حرّك الأطباق</span>
+    </div>
+  </div>
+</section>
+
+<!-- PETIT FOUR -->
+<section class="pad light" style="padding-top:4vh">
+  <div class="wrap">
+    <div class="course rv">الحلو · هنشتغل مع بعض إزاي</div>
+    <h2 class="split">تلات مراحل. <em>وإنت فاضل جنب البوتاجاز.</em></h2>
+    <div class="phases">
+      <div class="phase rv"><span>الشهر الأول</span><h3>التحضير</h3><p>نظبط الموقع، ونجهّز الهوية البصرية والـ Media Kit وخطة المحتوى.</p></div>
+      <div class="phase rv"><span>الشهر 2 و3</span><h3>الانطلاق</h3><p>نشر ثابت على تيك توك ويوتيوب، وأول شراكات مع براندات.</p></div>
+      <div class="phase rv"><span>من الشهر الرابع</span><h3>التوسّع</h3><p>سلاسل مدن الخليج، ومنتجات شايلة اسمك.</p></div>
+    </div>
+    <p class="lede rv">الأسعار واضحة وبسيطة، وهبقى مبسوط أشرحهالك لما نتكلم.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="course rv" style="justify-content:center">السيرفيس</div>
+    <h2 class="split">من النهارده <em>لبكرة،</em> نبدأ بالموقع.</h2>
+    <p class="lede rv" style="margin:28px auto 0">إنت جايب الأكل والحكاية، وإحنا هنجيب الدخل والبراند حواليهم. مكالمة قصيرة نتفق فيها على أول شهر، والموقع يبقى جاهز قبل ما Savryn يفتح من جديد. شكراً على وقتك يا شيف.</p>
+    <div class="sign">— أيمن</div>
+  </div>
+</section>
+<footer>معمولة بإيد أيمن · 2026</footer>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+/* split words */
+document.querySelectorAll('.split').forEach(el => {
+  const walk = n => {
+    [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(t); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const s = document.createElement('span'); s.textContent = t; w.append(s); frag.append(w);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1) walk(c);
+    });
+  };
+  walk(el);
+  el.querySelectorAll('.w span').forEach((s, i) => s.style.transitionDelay = (i * 0.05) + 's');
+});
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.dataset.count) count(e.target); }
+}), { threshold: .2 });
+document.querySelectorAll('.rv,.split,[data-count]').forEach(el => io.observe(el));
+document.querySelectorAll('.nums .rv, .issues .rv, .cols .rv, .phases .rv, .plan li').forEach((el, i) => el.style.transitionDelay = (i % 5) * 0.08 + 's');
+
+function count(el) {
+  const to = +el.dataset.count; const t0 = performance.now();
+  const step = t => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) ; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* cursor */
+const cur = document.querySelector('.cur'), ring = document.querySelector('.ring');
+let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; cur.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`; });
+(function loop() { rx += (mx - rx) * .16; ry += (my - ry) * .16; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+document.querySelectorAll('a,button,.flip,.plate,.plan li,.city-list li,.series span').forEach(el => {
+  el.addEventListener('pointerenter', () => ring.classList.add('big'));
+  el.addEventListener('pointerleave', () => ring.classList.remove('big'));
+});
+
+/* hero spice dust */
+const cv = document.getElementById('dust'), cx = cv.getContext('2d');
+let W, H, parts = [];
+const fit = () => { const r = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); };
+fit(); addEventListener('resize', fit);
+const cols = ['#e0a23a', '#c4553a', '#f3ede2', '#8f5a2a'];
+function sprinkle(x, y, n, vx = 0, vy = 0) {
+  for (let i = 0; i < n; i++) parts.push({ x, y, vx: vx * .15 + (Math.random() - .5) * 3, vy: vy * .15 + (Math.random() - .5) * 3 - 1, r: Math.random() * 2.6 + .6, c: cols[(Math.random() * cols.length) | 0], life: 1 });
+}
+let last = null;
+const heroEl = document.querySelector('.hero');
+heroEl.addEventListener('pointermove', e => {
+  const b = cv.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  const vx = last ? x - last.x : 0, vy = last ? y - last.y : 0; last = { x, y };
+  sprinkle(x, y, e.pointerType === 'touch' ? 6 : 4, vx, vy);
+});
+heroEl.addEventListener('pointerdown', e => { const b = cv.getBoundingClientRect(); sprinkle(e.clientX - b.left, e.clientY - b.top, 60); });
+heroEl.addEventListener('pointerleave', () => last = null);
+let auto = 0;
+(function tick() {
+  cx.clearRect(0, 0, W, H);
+  if (!reduce && parts.length < 30 && auto++ % 6 === 0) sprinkle(Math.random() * W, -10, 1);
+  parts = parts.filter(p => p.life > 0 && p.y < H + 20);
+  for (const p of parts) {
+    p.vy += .09; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.life -= .006;
+    cx.globalAlpha = Math.max(0, p.life); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill();
+  }
+  cx.globalAlpha = 1; requestAnimationFrame(tick);
+})();
+
+/* story horizontal */
+const story = document.getElementById('story'), track = document.getElementById('track'), prog = document.getElementById('prog');
+/* reel */
+const reel = document.getElementById('reel'), frame = document.getElementById('frame');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+function onScroll() {
+  const sr = story.getBoundingClientRect(), sp = clamp(-sr.top / (sr.height - innerHeight));
+  const dist = track.scrollWidth - innerWidth;
+  track.style.transform = `translateX(${sp * dist}px)`; prog.style.width = (sp * 100) + '%';
+  const rr = reel.getBoundingClientRect(), rp = clamp(-rr.top / (rr.height - innerHeight) * 1.6);
+  const e = 1 - Math.pow(1 - rp, 3);
+  const zs = 1.18, vw = innerWidth, vh = innerHeight;
+  const boxH = Math.max(vh, vw * 9 / 16) * zs, cw = boxH * 9 / 16;
+  const fx = Math.max(0, (vw - cw) / 2 / vw * 100), fy = vw < 820 ? 0 : 3;
+  frame.style.setProperty('--ci', (fy + 16 * (1 - e)) + '%');
+  frame.style.setProperty('--cx', (fx + (vw < 820 ? 10 : 8) * (1 - e)) + '%');
+  frame.style.setProperty('--cr', (vw < 820 ? 28 * (1 - e) : 22) + 'px');
+  frame.style.setProperty('--zs', zs);
+  reel.style.setProperty('--co', clamp((rp - .55) / .45).toFixed(3));
+  const vis = rr.top < innerHeight && rr.bottom > 0;
+  if (player && player.playVideo) { if (vis && !playing) { player.playVideo(); playing = true; } else if (!vis && playing) { player.pauseVideo(); playing = false; } }
+}
+addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+addEventListener('resize', onScroll);
+
+/* YouTube */
+let player = null, playing = false;
+const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.append(tag);
+window.onYouTubeIframeAPIReady = () => {
+  player = new YT.Player('player', {
+    videoId: 'y3aEZNdk9E4',
+    playerVars: { autoplay: 0, mute: 1, controls: 0, loop: 1, playlist: 'y3aEZNdk9E4', playsinline: 1, modestbranding: 1, rel: 0, start: 20, iv_load_policy: 3, disablekb: 1 },
+    events: { onReady: e => { e.target.mute(); onScroll(); } }
+  });
+};
+const sound = document.getElementById('sound');
+sound.addEventListener('click', () => {
+  if (!player || !player.isMuted) return;
+  if (player.isMuted()) { player.unMute(); player.setVolume(70); sound.textContent = 'اقفل الصوت'; } else { player.mute(); sound.textContent = 'شغّل الصوت'; }
+});
+
+/* browser typing */
+const typed = document.getElementById('typed'), screen = document.getElementById('screen');
+const url = 'https://chefshehab.com'; let typedOnce = false;
+new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !typedOnce) {
+    typedOnce = true; let i = 0;
+    const t = setInterval(() => { typed.textContent = url.slice(0, ++i); if (i >= url.length) { clearInterval(t); setTimeout(() => screen.classList.add('on'), 450); } }, 70);
+  }
+}), { threshold: .5 }).observe(screen);
+
+/* flips on tap */
+document.querySelectorAll('.flip').forEach(f => f.addEventListener('click', () => f.classList.toggle('open')));
+document.querySelectorAll('.plan li').forEach(li => li.addEventListener('click', () => { document.querySelectorAll('.plan li').forEach(x => x !== li && x.classList.remove('tap')); li.classList.toggle('tap'); }));
+
+/* tilt */
+if (fine) document.querySelectorAll('.tilt').forEach(c => {
+  c.addEventListener('pointermove', e => { const b = c.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; c.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(0)`; });
+  c.addEventListener('pointerleave', () => c.style.transform = '');
+});
+
+/* magnetic */
+if (fine) document.querySelectorAll('.mag').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px,${(e.clientY - r.top - r.height / 2) * .4}px)`; });
+  b.addEventListener('pointerleave', () => b.style.transform = '');
+});
+
+/* art swatches */
+const art = document.getElementById('art');
+document.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.sw button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  document.documentElement.style.setProperty('--accent', b.dataset.c);
+  art.style.background = b.dataset.c + '22';
+}));
+
+/* cities */
+const list = document.querySelectorAll('#cityList li'), cName = document.getElementById('cityName'), cBr = document.getElementById('cityBrands');
+const pick = li => { list.forEach(x => x.classList.remove('on')); li.classList.add('on'); cName.textContent = li.textContent; cBr.innerHTML = li.dataset.b.split('|').map(s => `<li>${s}</li>`).join(''); };
+list.forEach(li => { li.addEventListener('pointerenter', () => pick(li)); li.addEventListener('click', () => pick(li)); });
+
+/* plates drag */
+const table = document.getElementById('table'); let z = 5;
+if (table.clientWidth < 600) table.querySelectorAll('.plate').forEach((p, i) => {
+  const cw = table.clientWidth; p.style.left = (i % 2 ? cw - 190 : 6) + 'px'; p.style.top = (14 + Math.floor(i / 2) * 210 + (i % 2) * 40) + 'px';
+});
+table.querySelectorAll('.plate').forEach(p => {
+  let sx, sy, ox, oy, rot = (Math.random() - .5) * 12; p.style.transform = `rotate(${rot}deg)`;
+  p.addEventListener('pointerdown', e => {
+    p.setPointerCapture(e.pointerId); p.style.zIndex = ++z;
+    sx = e.clientX; sy = e.clientY; ox = p.offsetLeft; oy = p.offsetTop; p.style.transform = `rotate(${rot}deg) scale(1.06)`;
+  });
+  p.addEventListener('pointermove', e => {
+    if (!p.hasPointerCapture(e.pointerId)) return;
+    const nx = clamp(ox + e.clientX - sx, -40, table.clientWidth - p.offsetWidth + 40), ny = clamp(oy + e.clientY - sy, -40, table.clientHeight - p.offsetHeight + 40);
+    p.style.left = nx + 'px'; p.style.top = ny + 'px';
+  });
+  const up = () => { rot = (Math.random() - .5) * 12; p.style.transform = `rotate(${rot}deg)`; };
+  p.addEventListener('pointerup', up); p.addEventListener('pointercancel', up);
+});
+
+
+/* today vs with us */
+const vs = document.getElementById('vs'), sw = document.getElementById('switch'), knob = document.getElementById('knob');
+const btns = sw.querySelectorAll('button');
+const setMode = m => {
+  btns.forEach(b => b.classList.toggle('on', b.dataset.m === m));
+  const on = sw.querySelector('button.on'); knob.style.width = on.offsetWidth + 'px'; knob.style.transform = `translateX(${on.offsetLeft - 6}px)`;
+  vs.classList.toggle('with', m === 'w');
+  document.getElementById('m1').style.width = m === 'w' ? '80%' : '15%';
+  document.getElementById('m2').style.width = m === 'w' ? '90%' : '35%';
+};
+btns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+setMode('t'); addEventListener('resize', () => setMode(vs.classList.contains('with') ? 'w' : 't'));
+let flipped = false;
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !flipped) { flipped = true; setTimeout(() => setMode('w'), 1800); } }), { threshold: .8 }).observe(sw);
+
+onScroll();
+})();
+</script>
+</body>
+</html>
