@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تصميم مقترح: ASSY LAW FIRM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="تصميم مقترح من Sociofy لموقع ASSY LAW FIRM بالغردقة. ليس الموقع الرسمي للمكتب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Libre+Caslon+Display&display=swap">
+<style>
+:root{
+  --ink:#1b2bc4;      /* حبر الختم */
+  --night:#0b1264;    /* البحر قبل الشروق */
+  --paper:#f5f6f3;    /* ورق العقد */
+  --wax:#f0543c;      /* الشمع والشمس */
+  --text:#10153f;
+  --soft:#4c5280;
+  --rule:#1b2bc433;
+  --disp:"Amiri","Times New Roman",serif;
+  --body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --gut:clamp(20px,5vw,80px);
+  --out:cubic-bezier(.23,1,.32,1);
+}
+html[lang=en]{--disp:"Libre Caslon Display","Amiri",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);color-scheme:light;font:400 17px/1.75 var(--body);overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--disp);font-weight:700;text-wrap:balance}
+html[lang=en] :is(h1,h2,h3){font-weight:400}
+h2{font-size:clamp(40px,6vw,84px);line-height:1.22;color:var(--ink)}
+html[lang=en] h2{line-height:1.06}
+h3{font-size:clamp(25px,2.4vw,34px);line-height:1.4}
+html[lang=en] h3{line-height:1.2}
+p{text-wrap:pretty}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--wax);outline-offset:3px}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gut)}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.75;max-width:54ch;color:var(--soft);margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px;border:0;border-radius:2px;background:var(--wax);color:var(--night);font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .14s var(--out)}
+.btn:active,.lang:active,.who button:active{transform:scale(.97)}
+.btn:hover{background:var(--night);color:var(--paper)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:7px;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:3px}
+.sample{color:var(--soft);font-size:14.5px;line-height:1.7}
+.note{background:var(--night);color:#dfe3ff;font-size:14px;line-height:1.6;padding:8px var(--gut);text-align:center}
+.skip{position:absolute;inset-inline-start:-9999px}
+.skip:focus{inset-inline-start:12px;top:12px;z-index:99;background:var(--paper);padding:10px 16px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;height:0}
+.bar{display:flex;align-items:center;gap:26px;height:72px;padding-inline:var(--gut);color:var(--ink);transition:color .3s,background .3s,transform .45s var(--out);background:color-mix(in srgb,var(--paper) 94%,transparent)}
+.bar[data-tone=night]{color:#fff;background:transparent}
+.bar[data-tone=ink]{color:#fff;background:color-mix(in srgb,var(--ink) 96%,transparent)}
+.bar[data-tone=clear]{background:transparent}
+.bar[data-tone=wax]{color:var(--night);background:color-mix(in srgb,var(--wax) 96%,transparent)}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-height:44px}
+.brand b{font-weight:500;font-size:13px;line-height:1.25;letter-spacing:.02em}
+.kash{display:flex;direction:rtl;font-family:"Amiri",serif;font-weight:700;line-height:1;white-space:nowrap}
+.kash i{flex:none;width:0;margin-inline:-1px;height:calc(var(--kt,.07)*1em);align-self:flex-start;margin-top:calc(var(--ky,.7)*1em);background:currentColor}
+.brand .kash{font-size:33px}
+.bar nav{display:flex;gap:26px;margin-inline-start:auto;font-size:16px}
+.bar nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:7px}
+.lang{background:none;border:1px solid currentColor;border-radius:2px;min-height:44px;min-width:58px;padding:4px 14px;cursor:pointer;font-size:15px}
+.lang:hover{background:var(--wax);border-color:var(--wax);color:var(--night)}
+@media(max-width:860px){.bar{height:64px;gap:12px}.bar nav{display:none}.lang{margin-inline-start:auto}.brand .kash{font-size:28px}.brand b{font-size:12px}}
+
+/* appears once: 34px down, 9px blur */
+.rv{opacity:0;transform:translateY(34px);filter:blur(9px)}
+.rv.in{opacity:1;transform:none;filter:none;transition:opacity .8s var(--out),transform .9s var(--out),filter .8s var(--out)}
+.bar.away{transform:translateY(-102%)}
+.bar:focus-within{transform:none}
+
+/* hero */
+.hero{height:320vh;position:relative;background:var(--night)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.open{position:absolute;inset:0;color:#fff;padding:clamp(96px,12.5vh,150px) var(--gut) 0;max-width:1520px;margin-inline:auto}
+.open h1{font-size:clamp(50px,min(8.3vw,16.5vh),142px);line-height:1.18}
+html[lang=en] .open h1{line-height:1}
+.open p{font-size:clamp(17px,1.45vw,21px);max-width:44ch;margin-top:26px;color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;margin-top:26px}
+.open .btn:hover{background:#fff}
+.say{position:absolute;inset-block:0;inset-inline-end:auto;inset-inline-start:0;width:57%;display:flex;flex-direction:column;justify-content:center;padding-inline:var(--gut) 0;visibility:hidden}
+.say blockquote{font-family:var(--disp);font-weight:700;font-size:clamp(40px,min(5vw,10vh),92px);line-height:1.38;color:var(--ink)}
+html[lang=en] .say blockquote{font-weight:400;line-height:1.12;font-size:clamp(38px,min(4.7vw,10vh),88px)}
+.say blockquote span{opacity:.1}
+.say figcaption{margin-top:26px;color:var(--soft)}
+.seal{position:absolute;inset-inline-start:auto;left:0;top:0;pointer-events:none;color:#fff;opacity:0;will-change:transform}
+@media(min-width:861px) and (max-height:770px){.open h1{font-size:clamp(50px,min(8vw,14.2vh),110px);line-height:1.12}.open p{margin-top:12px}.acts{margin-top:16px}.open .btn{min-height:48px}}
+@media(max-width:860px){.open .link{display:none}.open h1{font-size:clamp(46px,13.6vw,96px)}html[lang=en] .open h1{font-size:clamp(42px,12.4vw,92px)}.open p{font-size:17px;margin-top:18px}.acts{margin-top:20px}.say{width:100%;justify-content:flex-start;padding:96px var(--gut) 0}.open{padding-top:92px}}
+
+/* opening: the sea opens from one line, then the headline rises word by word */
+.stage canvas{clip-path:inset(72.8% 0 26.9% 0);background:var(--ink)}
+.go .stage canvas{clip-path:inset(0);transition:clip-path 1.5s .15s cubic-bezier(.76,0,.24,1)}
+.up{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.16em .05em .44em;margin:-.16em -.05em -.44em}
+.up>span{display:inline-block;transform:translateY(125%)}
+.go .up>span{transform:none;transition:transform 1.25s calc(.85s + var(--i)*.13s) var(--out)}
+.open :is(p,.acts){opacity:0;transform:translateY(20px)}
+.go .open :is(p,.acts){opacity:1;transform:none;transition:opacity .9s 1.5s,transform .9s 1.5s var(--out)}
+.go .open .acts{transition-delay:1.65s}
+.still .stage canvas{clip-path:none}.still .up>span,.still .open :is(p,.acts){transform:none;opacity:1}
+
+/* finder */
+.find{padding-block:clamp(80px,11vw,160px)}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);margin-top:clamp(36px,5vw,68px);align-items:start}
+.who{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+.who button{background:none;border:0;min-height:52px;padding:8px 22px;cursor:pointer;color:var(--soft);font-weight:500}
+.who button[aria-pressed=true]{background:var(--ink);color:#fff}
+.who button:not([aria-pressed=true]):hover{color:var(--ink)}
+.cases button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--rule);padding:17px 0;cursor:pointer;font-family:var(--disp);font-size:clamp(24px,2.5vw,36px);line-height:1.45;color:var(--text);transition:padding .25s,color .2s}
+html[lang=en] .cases button{line-height:1.2;padding-block:20px}
+.cases button:hover{color:var(--ink)}
+.cases button[aria-pressed=true]{color:var(--ink);padding-inline-start:30px;background:linear-gradient(var(--wax),var(--wax)) no-repeat right center/14px 14px}
+html[dir=ltr] .cases button[aria-pressed=true]{background-position:left center}
+.sheet{position:sticky;top:96px;background:#fff;padding:clamp(24px,3vw,46px);box-shadow:0 1px 0 #1b2bc422,0 30px 60px -30px #0b126455;overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:10px;border:1px solid var(--rule);pointer-events:none}
+.sheet h3{color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sheet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 22px;margin-top:20px}
+.sheet dt{color:var(--soft)}
+.sheet dd{font-weight:500}
+.sheet dd li+li{margin-top:2px}
+.sheet label{display:block;margin-top:20px;color:var(--soft)}
+.sheet textarea{display:block;width:100%;margin-top:8px;min-height:104px;border:0;border-radius:0;resize:vertical;font-size:17px;line-height:36px;padding:0;background:repeating-linear-gradient(#fff 0 35px,var(--rule) 35px 36px) local}
+.sheet .btn{width:100%;margin-top:22px}
+.sheet .sample{margin-top:14px}
+.stamp{position:absolute;inset-inline-end:26px;top:60px;width:168px;color:var(--wax);opacity:0;transform:rotate(-11deg) scale(1.7);pointer-events:none;mix-blend-mode:multiply}
+.stamp.on{opacity:.92;transform:rotate(-11deg) scale(1);transition:transform .22s cubic-bezier(.5,0,.9,.4),opacity .1s}
+.said{min-height:30px;margin-top:12px;font-weight:600;color:var(--ink)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.sheet{position:relative;top:0}.stamp{width:132px;top:auto;bottom:150px}.who button{padding-inline:11px;font-size:16px}}
+
+/* areas */
+.areas{background:var(--ink);color:#fff;padding-block:clamp(80px,10vw,150px)}
+.areas h2{color:#fff}
+.seek{display:flex;flex-wrap:wrap;gap:18px 60px;align-items:end;justify-content:space-between}
+.seek input{width:min(100%,380px);min-height:54px;background:none;border:0;border-bottom:2px solid #fff;border-radius:0;color:#fff;font-size:18px}
+.seek input::placeholder{color:#d3d8ff;opacity:1}
+.rows{margin-top:clamp(34px,5vw,64px)}
+.rows button{display:grid;grid-template-columns:auto minmax(30px,1fr) minmax(0,46ch);gap:22px;align-items:baseline;width:100%;text-align:start;background:none;border:0;color:#fff;padding:9px 0;cursor:pointer}
+.rows b{font-family:var(--disp);font-weight:700;font-size:clamp(25px,2.7vw,40px);line-height:1.5}
+html[lang=en] .rows b{font-weight:400;line-height:1.3}
+.rows i{height:1px;background:#fff;opacity:.38;transform-origin:100% 50%;transition:opacity .25s,height .25s,background .25s}
+.rows span{color:#dfe3ff;transition:color .2s}
+.rows button:is(:hover,:focus-visible) i{opacity:1;height:5px;background:var(--wax)}
+.rows button:is(:hover,:focus-visible) span{color:#fff}
+.none{padding-block:24px;font-size:19px}
+@media(max-width:860px){.rows button{grid-template-columns:auto minmax(20px,1fr);gap:0 14px;padding:14px 0}.rows span{grid-column:1/-1;font-size:16px}}
+
+/* path: pinned on desktop, the seal rolls along the line and each step lights up */
+.path{padding-block:clamp(70px,9vw,130px)}
+.track{position:relative;height:150px;margin-top:clamp(20px,3vw,40px)}
+.track i{position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--ink);transform:scaleX(var(--t,0));transform-origin:right}
+html[dir=ltr] .track i{transform-origin:left}
+.roll{position:absolute;bottom:2px;inset-inline-start:0;width:148px;color:var(--wax)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:s}
+.steps li{counter-increment:s;padding-top:20px;padding-inline-end:clamp(20px,3vw,50px)}
+.steps li::before{content:counter(s);font-family:var(--disp);font-size:clamp(70px,7vw,112px);line-height:1;color:var(--ink);display:block;height:1.02em}
+.steps p{color:var(--soft);margin-top:6px;max-width:34ch;font-size:18px}
+.frank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--wax);color:var(--night);margin-top:clamp(30px,4vw,54px)}
+.frank p{padding:clamp(18px,1.8vw,28px);font-weight:500;font-size:18px;line-height:1.6}
+.frank p+p{border-inline-start:1px solid #0b126455}
+@media(min-width:861px){.path{height:270vh;padding-block:0}.pin{position:sticky;top:0;height:100vh;min-height:680px;display:flex;align-items:center;overflow:hidden}.pin .wrap{width:100%}.path h2{font-size:clamp(40px,5vw,72px)}.still .path{height:auto;padding-block:110px}.still .pin{position:static;height:auto;min-height:0}}
+@media(max-width:860px){.steps,.frank{grid-template-columns:minmax(0,1fr)}.steps li{display:grid;grid-template-columns:74px minmax(0,1fr);padding-block:20px 22px;padding-inline-end:0;border-bottom:1px solid var(--rule)}.steps li::before{grid-row:1/3;font-size:84px}.frank p+p{border:0;border-top:1px solid #0b126455}.roll{width:112px}.track{height:114px}}
+
+/* map */
+@media(min-width:961px){.scene{height:260vh}.map{position:sticky!important;top:0;height:100vh;min-height:640px}.map{display:flex!important;align-items:center;direction:ltr}.map svg{position:absolute;inset:0;min-height:0!important}.map .tx{position:relative;z-index:1;margin-left:auto;width:min(37%,600px);padding:76px var(--gut) 70px 0!important}html[lang=ar] .map .tx{direction:rtl;padding:76px var(--gut) 24px 0!important}.still .scene{height:auto}.still .map{position:relative!important}}
+.map{position:relative;border-block:2px solid var(--ink);display:grid;background:var(--paper);overflow:hidden}
+.map svg{display:block;width:100%;height:100%;min-height:min(820px,92vh);direction:ltr}
+.map .tx{padding:clamp(56px,7vw,110px) var(--gut) clamp(40px,5vw,80px);padding-inline-end:clamp(20px,3vw,50px)}
+.map h2{font-size:clamp(38px,4.6vw,70px)}
+.spots{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:28px}
+.spots button{background:none;border:0;border-bottom:1px solid var(--rule);min-height:44px;padding:4px 0;cursor:pointer;font-size:18px}
+.spots button:is(:hover,[aria-pressed=true]){color:var(--ink);border-bottom:3px solid var(--wax)}
+.arc{fill:none;stroke:var(--wax);stroke-width:2;stroke-dasharray:1 1;transition:stroke-width .2s}
+.arc.on{stroke-width:5}
+.dot{fill:var(--paper);stroke:var(--wax);stroke-width:3}
+.dot.on{fill:var(--wax)}
+.map text{font-family:var(--body);font-weight:600;font-size:26px;fill:var(--text);paint-order:stroke;stroke:var(--paper);stroke-width:7px;stroke-linejoin:round}
+.map .tag{font-size:36px;fill:var(--ink)}
+.map .sea{fill:#fff;stroke:var(--ink)}
+@media(max-width:960px){.map svg{min-height:0;height:auto;aspect-ratio:1/.9;order:2}.map .tx{padding-inline-end:var(--gut);padding-bottom:30px}.map text{font-size:40px}.map .tag{font-size:54px}.map .opt{display:none}}
+
+/* founder */
+.man{padding-block:clamp(80px,11vw,160px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(36px,6vw,110px);align-items:start}
+.pic{aspect-ratio:4/5;background:var(--ink);color:#fff;position:relative;overflow:hidden;display:flex;align-items:end}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;color:#aab4ff}
+.pic figcaption{position:relative;background:var(--paper);color:var(--text);padding:10px 18px;margin:0 0 24px;font-size:15px}
+.years{margin-top:clamp(30px,4vw,54px)}
+.years div{display:grid;grid-template-columns:minmax(96px,.3fr) minmax(0,1fr);gap:22px;align-items:baseline;border-top:1px solid var(--rule);padding:14px 0}
+.years dt{font-family:var(--disp);font-size:clamp(38px,4vw,58px);line-height:1.1;color:var(--ink)}
+.years dd{font-size:19px}
+@media(max-width:860px){.man{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:5/4}}
+
+/* faq */
+.ask{border-top:2px solid var(--ink);padding-block:clamp(70px,9vw,130px)}
+.ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(30px,6vw,110px)}
+.ask h2{font-size:clamp(38px,4.6vw,70px)}
+details{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-family:var(--disp);font-size:clamp(24px,2.3vw,32px);line-height:1.5;display:flex;justify-content:space-between;gap:20px;align-items:center}
+html[lang=en] summary{line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:22px;height:3px;background:var(--wax);box-shadow:0 0 0 0 var(--wax);clip-path:none;transition:transform .25s;transform:rotate(90deg)}
+details[open] summary::after{transform:none}
+summary:hover{color:var(--ink)}
+details p{padding:0 0 24px;max-width:58ch;color:var(--soft);font-size:18px}
+@media(max-width:860px){.ask .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* close */
+.end{background:var(--wax);color:var(--night);padding-top:clamp(70px,9vw,130px);overflow:hidden}
+.end .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px 60px}
+.end h2{color:var(--night);max-width:13em}
+.end .btn{background:var(--night);color:#fff;min-height:64px;padding-inline:40px;font-size:19px}
+.end .btn:hover{background:#fff;color:var(--night)}
+.end .kash{font-size:clamp(110px,21vw,350px);margin-top:clamp(30px,5vw,70px);line-height:1.5}
+.foot{border-top:1px solid #0b126466;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 50px;padding-block:24px 34px;font-size:15.5px;line-height:1.7}
+.foot p{max-width:62ch}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .hero{height:auto}.stage{position:relative}
+}
+.still .rv{opacity:1;transform:none;filter:none}
+.still .hero{height:auto}
+.still .stage{position:relative;height:auto;min-height:0;overflow:visible}
+.still .stage canvas{position:absolute;height:100svh;min-height:640px}
+.still .open{position:relative;height:100svh;min-height:640px}
+.still .say{position:relative;width:100%;visibility:visible;background:var(--paper);padding:90px var(--gut)}
+.still .say blockquote span{opacity:1}
+.still .stage>.seal{display:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+</style>
+</head>
+<body>
+<a class="skip" href="#start" data-en="Skip to describing your matter">انتقل إلى وصف موضوعك</a>
+<p class="note" data-en="Design concept by Sociofy for ASSY LAW FIRM. This is not the firm’s official website.">تصميم مقترح من Sociofy لمكتب ASSY LAW FIRM. ليس الموقع الرسمي للمكتب.</p>
+
+<header class="top"><div class="bar" data-tone="night">
+  <a class="brand" href="#top" aria-label="ASSY LAW FIRM"><span class="kash" data-k="bar" aria-hidden="true"><span>ع&zwj;</span><i></i><span>&zwj;اصي</span></span><b dir="ltr">ASSY<br>LAW FIRM</b></a>
+  <nav aria-label="أقسام الصفحة">
+    <a href="#start" data-en="Your matter">موضوعك</a><a href="#areas" data-en="Practice areas">التخصصات</a><a href="#where" data-en="Where we work">مناطق العمل</a><a href="#man" data-en="The founder">المؤسس</a><a href="#ask" data-en="Questions">الأسئلة</a>
+  </nav>
+  <button class="lang" type="button" lang="en">English</button>
+</div></header>
+
+<main id="top">
+<section class="hero" data-tone="night">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="seal" id="sunseal" aria-hidden="true"></div>
+    <div class="open">
+      <h1 data-en="Your personal<br>counsel in Egypt">مستشارك الشخصي<br>في مصر</h1>
+      <p data-en="Legal services for individuals, companies and investors, from Hurghada since 2002. Led by Hussein Fahmy Assy, lawyer before the Court of Cassation.">خدمات قانونية للأفراد والشركات والمستثمرين، من الغردقة منذ 2002. بإشراف الأستاذ حسين فهمي عاصي، المحامي بالنقض.</p>
+      <div class="acts"><a class="btn" href="#start" data-en="Describe your matter">صف موضوعك</a><a class="link" href="#areas" data-en="Browse practice areas">تصفّح التخصصات</a></div>
+    </div>
+    <figure class="say"><blockquote data-words data-en="I make no easy promises, and I sell no result I cannot guarantee.">لا أقدّم وعودًا سهلة، ولا أبيع نتائج غير مضمونة.</blockquote>
+    <figcaption data-en="Hussein Fahmy Assy, founder, on the firm’s own website">حسين فهمي عاصي، مؤسس المكتب، من كلمته على موقع المكتب</figcaption></figure>
+  </div>
+</section>
+
+<section class="find" id="start" data-tone="paper"><div class="wrap">
+  <h2 data-en="What is your matter?">ما موضوعك؟</h2>
+  <p class="lead" data-en="You don’t need to know the legal name for it. Pick the closest description, and your request is written for you under the right practice area.">لست مطالبًا بمعرفة اسمه القانوني. اختر أقرب وصف لحالتك، ويُكتب طلبك تحت التخصص الصحيح.</p>
+  <div class="cols">
+    <div><div class="who" role="group" aria-label="من أنت"></div><div class="cases"></div></div>
+    <form class="sheet" id="sheet">
+      <h3 data-en="Consultation request">طلب استشارة</h3>
+      <dl aria-live="polite">
+        <dt data-en="Matter">الموضوع</dt><dd id="fCase"></dd>
+        <dt data-en="Practice area">التخصص</dt><dd id="fArea"></dd>
+        <dt data-en="Have ready">جهّز معك</dt><dd><ul id="fDocs"></ul></dd>
+      </dl>
+      <label for="fNote" data-en="A short description, without confidential details">وصف مختصر، بدون تفاصيل سرية</label>
+      <textarea id="fNote" rows="3" maxlength="400"></textarea>
+      <button class="btn" type="submit" data-en="Copy the request">انسخ الطلب</button>
+      <p class="said" role="status"></p>
+      <p class="sample" data-en="On the live site this button opens the firm’s WhatsApp. The matters and the “have ready” list are sample wording for the firm to review.">في الموقع الفعلي يفتح هذا الزر واتساب المكتب. صيغ المواضيع وقائمة «جهّز معك» نصوص نموذجية يراجعها المكتب.</p>
+      <div class="stamp" aria-hidden="true"></div>
+    </form>
+  </div>
+</div></section>
+
+<section class="areas" id="areas" data-tone="ink"><div class="wrap">
+  <div class="seek"><h2 data-en="Every practice area, in one line">كل تخصص في سطر واحد</h2>
+  <input id="q" type="search" autocomplete="off" placeholder="ابحث: عقار، عمل، شركة" data-ph="Search: property, work, company" aria-label="ابحث في التخصصات"></div>
+  <div class="rows"></div><p class="none" role="status" hidden data-en="No area matches this word. Describe your matter above and the firm will direct it.">لا يوجد تخصص بهذه الكلمة. صف موضوعك في القسم السابق والمكتب يوجّهه.</p>
+</div></section>
+
+<section class="path" id="path" data-tone="paper"><div class="pin"><div class="wrap">
+  <h2 data-en="From first message to open file">من أول رسالة إلى فتح الملف</h2>
+  <div class="track" aria-hidden="true"><i></i><div class="roll"></div></div>
+  <ol class="steps">
+    <li><h3 data-en="Define the request">تحديد الطلب</h3><p data-en="You say what the consultation is about and what kind of problem it is.">تذكر موضوع الاستشارة وطبيعة المشكلة.</p></li>
+    <li><h3 data-en="Agree the terms">الاتفاق</h3><p data-en="You and the firm settle the scope of the work and the fees.">تحدّد مع المكتب نطاق العمل والأتعاب.</p></li>
+    <li><h3 data-en="Open the file">فتح الملف</h3><p data-en="Work begins once the firm accepts the mandate and the terms are agreed.">يبدأ العمل بعد قبول التكليف والاتفاق على شروطه.</p></li>
+  </ol>
+  <div class="frank">
+    <p data-en="Sending a request does not mean the case has been accepted.">إرسال الطلب لا يعني قبول القضية.</p>
+    <p data-en="Final fees depend on the type of mandate.">الأتعاب النهائية تتوقف على نوع التكليف.</p>
+    <p data-en="Keep confidential documents until a secure channel is agreed.">احتفظ بالمستندات السرية حتى يُتفق على قناة آمنة.</p>
+  </div>
+</div></div></section>
+
+<section class="scene" id="where" data-tone="paper"><div class="map">
+  <div class="tx"><h2 data-en="Based in Hurghada, working across Egypt">المقر في الغردقة، والعمل على امتداد مصر</h2>
+  <p class="lead" data-en="These are the areas listed on the firm’s real estate services page. It also names partner lawyers before courts across the governorates.">هذه هي المناطق المذكورة في صفحة الخدمات العقارية للمكتب. ويذكر المكتب أيضًا محامين شركاء أمام محاكم المحافظات.</p>
+  <div class="spots"></div></div>
+  <svg viewBox="40 0 1790 1001" preserveAspectRatio="xMinYMid slice" role="img" aria-label="خريطة مصر وعليها الغردقة ومناطق العمل">
+    <defs><pattern id="wv" width="44" height="8" patternUnits="userSpaceOnUse"><path d="M0 4q11-5 22 0t22 0" fill="none" stroke="#aab6ff" stroke-width="1.3"/></pattern></defs>
+    <rect width="1700" height="1001" fill="#1b2bc4"/><rect width="1700" height="1001" fill="url(#wv)"/>
+    <path d="M1618.7 -24.2L1618.7 1025.4L1082 1025.4L1082 1024.6L1083.5 1025.4L1083 1023.8L1081.2 1022.8L1078.9 1023.5L1076.8 1019.8L1076.3 1015.5L1074.7 1012.3L1070.1 1008.5L1068.8 1003.9L1069.8 1001.8L1063.3 991.9L1069 986.7L1070.1 982.2L1068.2 978.5L1069 976.3L1067.7 973.6L1066.2 975.7L1064.1 970.8L1063.1 961.5L1063.3 960.4L1064.6 959.8L1065.4 957L1064.9 956L1063.8 958.3L1062 958.3L1060 952.6L1056.1 947.7L1054 942.9L1052.7 936.1L1052.7 934.6L1054.5 933.8L1056.6 936.4L1057.9 936.4L1058.4 932.2L1060 930.8L1061 924.4L1059.4 927.1L1058.9 926L1060.5 917.6L1062.8 914.7L1063.6 911.3L1067.7 904.1L1066.7 902.6L1065.9 902.9L1064.4 906.7L1062.5 907.1L1063.6 901.4L1062.8 897L1063.3 892.5L1056.6 878.2L1056.6 877.2L1058.7 875.3L1053.7 869.5L1053 869.9L1055 872.5L1056.1 875.7L1055.6 876.3L1046.7 861.5L1046.7 860.5L1049.1 861.7L1051.4 867L1054 867.8L1055 866.3L1053 862.9L1051.2 861.7L1049.9 858.7L1045.7 856.9L1044.2 857.3L1043.1 856L1041.6 852.5L1043.1 850.6L1043.6 848.3L1043.1 843.8L1042.1 843.4L1041.6 844.6L1035.4 833.9L1032.2 823.5L1030.9 814.9L1029.1 812.6L1028.9 810L1027.1 811L1025.8 810.4L1026 811.8L1028.4 813.8L1026 813.6L1024.5 812.1L1024.5 808.1L1021.1 803.9L1018.3 792.6L1013.6 789.3L1011.8 785.6L1007.9 783.7L1004.3 779.6L998.8 777L991.3 769.4L990 769L989 769.7L981 763.9L982.5 762L984.3 761.7L983.8 761.1L981.2 762.2L981.2 758.1L979.4 759.7L980.2 761.9L979.7 763.1L978.1 762.4L976 763L968.8 757.2L968.3 755.6L962.3 751.7L959.7 751.5L958.7 752.5L958.9 755.1L955.8 755.2L953 753L951.2 753.6L947 747.7L944.4 745.5L943.7 742.8L944.4 741.2L946.5 742.2L946.5 739.5L930.2 715.5L929.9 710.6L927.9 711.4L926.6 710.6L924.2 706.4L929.4 706.8L931.2 706.1L933.8 697.3L931.8 690.2L931.8 681.9L930.2 678.7L921.1 668.4L919.8 663.3L918 660.4L919.3 659.6L914.9 654.4L909.7 643.1L905.1 640.1L900.4 633.2L898.9 633L899.6 635.8L898.6 636.2L894.5 634L892.1 631.4L891.9 628.4L890.3 627.3L889.3 623.4L892.4 618.2L891.9 611.9L887.7 608.8L880.2 607L878.7 604.7L874 593.8L869.3 586.7L863.9 573.5L858.2 563.1L848.9 552.7L844 540.5L842.7 540.7L841.6 539.9L840.1 537.1L835.4 533L829.7 525.5L827.4 520.8L827.9 516.5L820.1 506.7L816.8 504.3L810 496.2L806.4 488.9L805.9 482.9L802.8 479.4L798.1 470.1L795 468.2L793.7 463.3L788.3 455.9L781.5 451.4L785.4 449.1L786.2 449.5L785.4 447.8L782.3 446.9L781.5 447.5L780.2 446L777.7 445.8L773.5 442.6L771.2 443L772 444.2L769.6 443L765.2 444.8L764.7 445.8L759.8 445.3L758.7 446.4L758.5 444.1L760 443.1L758 442.7L757.2 443.1L757.7 444.2L755.6 446.4L754.9 445.8L756.7 444.2L756.7 443.1L754.9 443.3L754.3 444.6L753.3 444.6L753.3 443.7L750.7 443.7L748.9 440.8L747.9 441.9L746.8 441.2L746.3 443.1L744.8 443.8L745.8 446.4L744.5 446.4L743.5 449.5L741.9 449.7L742.4 449.1L741.4 444.3L740.9 443.8L739.1 444.6L739.1 443.1L742.9 439.2L742.9 437.9L744 437.5L743.5 438.1L745.3 438.3L744.5 435.9L745.8 435.3L746.3 430.3L747.3 430.8L747.3 429.8L746.3 429.8L749.2 425.7L753.6 413.1L755.6 409.6L753.8 398.5L758.2 385.3L757.7 383.8L758.5 380.3L757.2 379.4L759.5 374.4L760 370.9L759.3 367.7L763.1 352.9L765.7 351.2L765 348.1L765.2 346.9L766.5 346.7L765.7 344.3L767 342.4L767.6 335L769.6 328.3L766.5 326.3L763.7 331.6L761.6 331.9L759.8 333.2L758.2 336.5L757.2 336.8L757.7 337.5L755.9 339.4L756.2 340.2L750.7 346.3L751.5 348L750.2 351.2L749.9 356.4L748.1 357.6L746.3 362.8L746.3 368.7L747.3 371.4L747.1 372.4L744.2 374L744.5 382.4L742.4 383.8L742.4 388.3L743.5 389.9L742.7 390.4L742.9 391.9L734.7 408.8L735.4 411.2L731.5 415.4L732.1 416L730.5 417.5L727.1 427.3L728.2 431.5L727.7 433.3L730.5 437.7L728.4 445.6L729.7 447.9L728.7 453.5L729.2 454.2L726.6 454.7L724.6 458.4L721.7 459.1L722.2 459.8L720.9 463.3L720.2 464.1L717.8 463.6L716.5 468.2L713.2 469L713.7 470.8L716.3 470.8L715.8 471.9L716.8 473.5L715.8 473L715.8 474.1L711.6 469.4L703.6 468.2L701.8 467.1L696.6 461L691.9 457.3L690.1 456.8L689.1 457.4L688.3 455.3L687.8 455.8L683.6 452.5L683.1 451.2L680.8 450.2L680.8 448.2L677.4 446.1L677.4 444.6L675.1 442.2L674.3 439.2L671.5 437.5L670.4 433.3L669.4 433L666.5 428.1L657.2 422.5L652.6 416L647.1 411.9L646.1 409.6L644.3 408.2L645.3 408.2L644.8 405.6L643.5 405.4L643 406.4L644.3 407.7L642.5 406.2L641.7 401.4L639.9 397.7L642.2 390.5L640.6 387.1L638.8 386.1L637.8 373.3L638.3 371.1L636.2 368.8L634.9 368.9L631.6 366.2L630.3 363.2L622.8 355L617.6 351.8L616.6 347.4L614.7 346.6L612.7 342.4L612.7 338L607.2 334.6L606.7 332.4L605.9 333.1L606.5 334.6L605.4 334.6L605.9 327.9L605.2 324.5L602.8 323L603.9 313L601 307.7L597.4 304.9L598.9 303.1L598.9 300.8L595.1 296.4L596.1 294.5L594.3 292.6L595.6 292.1L595.6 289.7L594 291.8L595.1 295.3L593.8 293.7L589.4 294.6L587.5 297.5L587.5 299L588.1 300.2L590.7 301.5L582.1 312.1L580 315.9L579.8 320.5L578.2 323.5L581.1 328.2L592 337.2L596.6 343.2L597.4 347.8L599.5 351.8L599.2 353.7L601.5 364.2L598.9 367.6L598.9 373.6L602.3 377.8L602.8 381.1L607.8 387.2L610.3 387.6L611.9 389.3L616.6 405.4L620.7 407.7L624.1 411.8L626.1 412.6L629.5 419.3L629 419.8L633.6 424.2L633.4 425.8L634.9 428.9L641.2 436.8L643.2 438.1L643.8 440.7L646.3 441.5L650.2 445.3L650 447.6L657.7 450.9L662.7 455.5L665.8 460.6L668.6 469L667.1 469L666.3 467.2L661.1 464.7L660.1 467L663.4 472.2L666 471.6L664.5 475.7L667.6 478.2L668.6 480.7L666 477.9L666 479.7L665 478L663.7 478.2L661.6 480.7L663.2 481.6L666.5 486.7L666 489.6L671.5 492.9L672 496.2L674.3 499L675.6 505.3L686.2 513.3L686.2 517.3L685.2 518.4L686.2 523.1L690.6 528.2L690.6 531.7L694.3 538.4L697.1 540.3L698.1 543.9L697.6 546.1L695 545L694 546.6L694.3 553.7L693 558.6L693.7 560.9L698.1 563.1L698.9 564.3L699.4 566.8L702 569.9L705.4 579.2L710.6 588.2L722.2 613.5L727.9 621.5L733.9 632.1L737.2 635.9L743.5 648.4L746.8 659.8L751.8 667L752.8 670.5L755.1 673.8L755.9 677.4L765.5 694.1L766.5 698.9L769.1 702L769.9 709.3L774.3 713.5L777.7 723.2L781.3 728.8L780.2 734.8L783.1 736L786.7 742.8L796.6 750.4L800.7 760.1L805.4 766.4L806.4 766.1L805.4 763.9L806.1 763.8L812.1 769L813.4 773.6L815.5 775L817.8 774.6L823 776.5L826.9 783L826.3 783.8L823.8 780.6L819.1 782.3L812.9 780.8L809.5 778L806.7 777L804.6 781.8L805.1 785.6L804.1 791.5L804.6 793.5L806.4 794.7L806.1 811L805.1 815.7L809.2 824.1L809.2 829.2L811.1 838.8L816.8 850L817.8 857.3L819.9 861.4L822.7 865.2L824.8 866.3L821.9 861.4L824.3 862.1L826.3 869.3L830.7 875L833.6 877.2L840.6 880.6L850.4 882L857.9 885.3L862.6 890.7L864.2 896.9L868.6 900.7L870.9 901.6L870.9 900.4L872.4 902.2L872.2 904.5L873.5 907.9L882.3 912.7L894.5 923.7L896.3 922.4L898.1 923.3L901.7 928.9L906.1 931.2L906.4 935.2L905.1 938.2L902.2 939.4L904.6 941.7L904.6 951.5L906.4 962.6L905.6 964.9L906.6 965.6L912.6 979.8L921.9 994.9L927.9 1001L936.2 1012.7L935.6 1015.6L934.6 1016.3L933.3 1015.7L931.8 1016.8L930.5 1015.7L927.4 1009.5L928.6 1009.3L929.9 1011.5L932.5 1013.3L933.3 1013L930.2 1007L926.3 1004.7L925 1005.4L924.2 1003.6L925 1000.8L924.2 999.7L922.4 999.3L921.1 1000.6L920.9 1004.7L922.4 1005.8L922.2 1010.4L919.8 1012.7L919.8 1014.1L922.4 1017.4L924.9 1025.4L-21.6 1025.4L-21.6 124.8L-15.1 128.7L-1.4 128.6L17.8 129.9L24.2 128L26.6 126.5L31.2 126.5L35.4 128.6L49.1 131.7L51.7 133.4L52.7 135.9L51.9 141L52.5 142.4L58.7 150.4L61.5 156.4L61 157.5L62 162.8L64.1 167L69.3 167.7L72.1 169.1L76.8 168.5L79.4 169.3L112.8 159.8L119.8 160.2L148.3 167.8L169 170.4L171.3 171.5L176.5 171.4L184.6 174.7L191.8 173.6L193.9 175.3L198.3 177L207.6 178.9L210.5 180.3L212 179.2L217.7 179.3L219 180.3L222.6 189.4L228.6 192.7L236.6 194.3L238.2 193.5L241.8 195.4L245.9 194.7L255.5 190.5L256.8 192.3L258.9 200.7L261 201.9L277.3 202.3L280.9 204.2L289.2 205.1L293.6 203.3L296.7 203.2L300.6 205.7L304.2 205.9L324.7 213.4L326.2 217.2L340.2 223.9L353.9 223.1L374.4 213.4L381.6 209L382.7 207.5L393.3 200.2L394.3 198L396.4 198.4L398.5 197.4L401.8 194.6L400.3 194L400.6 193.2L401.8 192.7L402.6 193.5L415.1 183L414.8 185.3L416.9 186.9L422.6 188L420.2 190.8L422.1 192.4L424.9 190.8L424.6 191.7L425.7 192.3L428.3 189.7L428.8 190.2L429.3 188.6L430.9 190.8L431.9 188L430.9 187.5L427.5 188.6L428.3 187.5L423.1 187.5L428.3 185.4L432.7 181.6L435.3 175.9L434.7 169.8L436.3 172.8L438.6 174.1L436.8 172.6L435.8 170.3L436 168.8L443 172.6L448.7 172.5L458.8 169.9L480.1 162.5L472.3 165.7L455.2 174.8L450.3 175.9L449 178.1L450.5 178.5L455.2 178.6L458.1 177.3L458.6 175.9L463 178.6L464.5 175.8L467.6 173.8L470.2 175.3L472.8 174.8L474.4 176L477.7 174.1L477.7 173L480.6 174.7L481.9 173.6L482.7 171.9L482.1 171.3L484.5 168L487.1 168.1L489.4 170.2L490.7 170.2L491.2 169.2L489.9 168.5L491.5 168.3L487.1 164.3L483.7 162.8L480.3 162.8L489.1 160.9L497.9 163.1L509.3 168.1L512.2 170.3L522 174.1L535.7 171L544.8 166.6L550 167.8L555.7 177.7L568.4 186.1L566.1 185.7L559.1 181.3L560.4 181.9L559.8 180.9L553.6 178.1L551.5 174.7L553.4 174.5L548.2 167.6L546.1 167L545.3 168.1L544.3 167.6L544.3 168.5L543.3 168.1L542.7 169.8L544.3 169.8L543.8 170.6L545.1 172.5L545.3 175.3L542.2 172.3L541.2 174.1L543.8 174.1L543.5 175.8L545.3 176.3L544 177L542.2 176.3L541.7 177L542.7 178.1L541.4 180.3L543.8 181.3L539.4 180.9L539.4 184.9L537.8 185.3L537.3 186.9L538.3 187.9L539.4 187.5L538.9 186.9L541.7 187.8L542 189.7L545.9 191.8L547.1 189.7L547.1 191.8L546.1 192.4L547.1 192.4L546.6 193.5L548.7 192.9L548.7 194.8L553.1 191.3L554.7 191.8L553.6 191.8L554.7 192.9L555.7 191.8L556.7 192.4L556.7 197.8L555.2 199.6L557.5 198.5L559.1 201.2L557.2 202.9L558 203.6L560.1 203.2L560.1 204.7L561.6 205.6L563.5 204.7L561.6 204.1L561.1 202.3L564.5 203.6L564 202.3L565.5 202.3L565 201.2L566.8 201.2L567.1 199.9L570.7 201.5L573.6 200.3L574.3 198.9L572.8 196.2L574.9 196.2L574.9 191.3L573.3 189.1L574.3 188.6L571.7 187.3L569.4 187.5L568.9 186.1L577.7 188L578.7 190.3L582.9 192.4L592.5 202.9L597.1 205.1L603.3 204.8L608.8 203.4L620.7 197.4L614.5 201.8L601.8 205.7L605.4 205.7L604.4 206.8L606.5 206.8L607.8 205.7L609.3 206.3L618.1 201.8L619.9 202.5L619.1 203.6L619.9 203.3L621.7 202.3L619.7 201.8L620.7 200.8L623 201.9L624.1 204.2L623 204.7L626.7 205.3L627.7 204.7L626.7 202.9L630 201.8L630.5 199.1L627.2 202.1L622.5 201.2L624.8 201.1L628 196.9L634.9 194L632.9 195.1L637.3 200.4L634.9 201.8L634.4 201.2L636.2 203.7L635.5 206.3L639.3 204.9L641.9 205.1L640.9 204L639.9 204.7L639.9 204L644.8 201.8L645.3 202.9L646.3 202.5L647.9 203.6L647.6 201.9L648.7 201.8L645.8 201.2L653.6 200.7L653.1 199.2L655.1 198.8L655.1 197.4L661.9 199.6L668.6 200.7L672.5 200.4L687.3 196.8L701.2 191.4L713.9 183.5L719.6 177L723 174.5L724.3 172.1L732.3 163.2L741.7 148.1L749.2 133.1L751.2 124.4L752.3 123.8L758.2 106.5L765.7 70.6L766.5 61.8L767.6 61.2L771.2 62.6L774.3 59.9L775.6 56L774.5 54.7L776.4 43L777.4 41.9L776.9 40.2L778.7 37.8L780.5 37.1L781.5 34.1L782.3 34.6L784.6 30.3L784.9 27.8L783.3 25.8L785.9 23.2L789.3 11.5L795 7L798.6 -3.5L798.1 -4.1L801.2 -9L804.1 -16.5L804.6 -21.9L803.6 -24.2ZM698.4 491.8L700 492.3L701.5 496.7L700 496.4L694.8 492.2L693 493L692.4 492.5L691.7 490.6L693 489.6L695.3 489.7ZM909.5 660.6L910.8 660.9L906.4 665.2L899.1 658.3L898.3 656.1L897.6 654.9L898.3 654.4L900.9 657.3L907.7 659.9L907.9 660.4L906.4 660.6L906.9 662.6ZM898.6 654.2L893.4 649.5L890.8 650.5L891.4 648.6L893.9 648.7L905.3 657.7L904.6 658.4L901.7 656.8L901.2 655.3ZM890.8 648.2L889.8 649.9L882.5 646.1L881 645.7L880.5 646.8L879.7 646.4L877.1 642.3L880.7 637.7L879.4 641.6L885.7 646.7L887.2 646.5L887.7 648L889 648.2L889.3 647.4ZM915.7 660.4L916.7 661.5L915.4 662.1L913.9 661.1L913.6 659.8L911.6 659.2L911.3 658.1L909.7 658.7L910.3 656.6L910.8 655.8L912.8 655.9L914.4 658.1L915.2 657.9ZM750.5 455.7L750.5 458.7L748.6 459.6L746.8 459.1L745.5 457.8L746.8 455.5ZM739.8 455.8L742.4 458.5L737.2 458.7L735.2 457.8L733.6 455.9L733.1 452.5L734.7 451L737 452.5L734.4 453.2L734.7 454.8L738.8 454.3ZM881 635.4L880.7 629.6L883.8 625.1L881.8 628.5L881.8 630L882.3 631.5L884.6 633.2L883.8 636.3L885.7 637.1L885.4 637.8L883.6 637.9Z" fill="#f5f6f3" stroke="#1b2bc4" stroke-width="2.2" stroke-linejoin="round"/><rect x="1400" y="-5" width="500" height="1100" fill="#f5f6f3"/>
+    <g id="arcs"></g><g id="dots"></g><g id="tags"></g>
+  </svg>
+</div></section>
+
+<section class="wrap man" id="man" data-tone="paper">
+  <figure class="pic"><svg id="weave" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><figcaption data-en="Portrait to be supplied by the firm">مكان صورة المؤسس، يوفّرها المكتب</figcaption></figure>
+  <div><h2 data-en="Hussein Fahmy Assy">حسين فهمي عاصي</h2>
+  <p class="lead" data-en="Founder and chief executive. Registered before the Court of Cassation, the Supreme Administrative Court and the Supreme Constitutional Court.">المؤسس والرئيس التنفيذي. محامٍ بالنقض والإدارية العليا والدستورية العليا.</p>
+  <dl class="years">
+    <div><dt>2001</dt><dd data-en="Bachelor of Laws, Mansoura University">ليسانس الحقوق، جامعة المنصورة</dd></div>
+    <div><dt>2002</dt><dd data-en="Founded the firm, and joined the Arab Lawyers Union">تأسيس المكتب، وعضوية اتحاد المحامين العرب</dd></div>
+    <div><dt>2018</dt><dd data-en="Director of the Lawyers Institute, Red Sea Governorate">مدير معهد المحاماة بمحافظة البحر الأحمر</dd></div>
+  </dl>
+  <p class="sample" style="margin-top:18px" data-en="Taken from the founder’s page on the firm’s website. The firm confirms it before publishing.">البيانات من صفحة المؤسس على موقع المكتب، ويؤكدها المكتب قبل النشر.</p></div>
+</section>
+
+<section class="ask" id="ask" data-tone="paper"><div class="wrap">
+  <h2 data-en="Before you ask">قبل أن تسأل</h2>
+  <div>
+    <details name="f" open><summary data-en="Can I get a consultation remotely?">هل أحصل على استشارة عن بُعد؟</summary><p data-en="Yes. You can request it and arrange everything with the firm online.">نعم. تطلبها وتنسّق مع المكتب إلكترونيًا.</p></details>
+    <details name="f"><summary data-en="Does the firm handle property cases?">هل يتولى المكتب القضايا العقارية؟</summary><p data-en="Yes: contract review, disputes, and ownership and registration procedures under Egyptian law.">نعم، من مراجعة العقود إلى المنازعات وإجراءات الملكية والتسجيل وفق القانون المصري.</p></details>
+    <details name="f"><summary data-en="Does sending a request mean my case is accepted?">هل إرسال الطلب يعني قبول قضيتي؟</summary><p data-en="No. The firm reviews the matter first, then agrees the scope and fees with you.">لا. يراجع المكتب الموضوع أولًا، ثم يتفق معك على النطاق والأتعاب.</p></details>
+    <details name="f"><summary data-en="Should I attach confidential documents?">هل أرفق مستندات سرية؟</summary><p data-en="Not in the first message. A general description is enough until you agree a secure channel.">ليس في الرسالة الأولى. يكفي وصف عام حتى تتفقا على قناة آمنة.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer class="end" data-tone="wax"><div class="wrap">
+  <div class="row"><h2 data-en="It starts with one clear message">البداية رسالة واحدة واضحة</h2><a class="btn" href="#start" data-en="Describe your matter">صف موضوعك</a></div>
+  <div class="kash" data-k="end" aria-hidden="true"><span>ع&zwj;</span><i></i><span>&zwj;اصي</span></div>
+  <div class="foot"><p data-en="ASSY LAW FIRM, Hurghada, Red Sea Governorate. Phone, WhatsApp, email and street address are added here once the firm approves.">ASSY LAW FIRM، الغردقة، محافظة البحر الأحمر. يُضاف هنا الهاتف وواتساب والبريد والعنوان التفصيلي بعد اعتماد المكتب.</p><p data-en="Design concept by Sociofy. Not the firm’s official website.">تصميم مقترح من Sociofy. ليس الموقع الرسمي للمكتب.</p></div>
+</div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)},mix=(a,b,t)=>a+(b-a)*t;
+let L='ar';const t=p=>p[L==='ar'?0:1];
+
+/* ---------- data ---------- */
+const AREAS=[
+ {k:'real',n:['المنازعات والاستثمار العقاري','Property and real estate disputes'],d:['عقود البيع والإيجار والمقاولات، والنزاعات، وإجراءات التسجيل.','Sale, lease and construction contracts, disputes and registration.']},
+ {k:'contract',n:['العقود','Contracts'],d:['صياغة ومراجعة وتفسير بالعربية والإنجليزية، قبل أن توقّع.','Drafting, review and interpretation in Arabic and English, before you sign.']},
+ {k:'corp',n:['الشركات والاستثمار','Companies and investment'],d:['التأسيس والعقود والجمعيات العمومية والدمج والتصفية.','Formation, contracts, general assemblies, mergers and liquidation.']},
+ {k:'trade',n:['القضايا التجارية والضريبية','Commercial and tax cases'],d:['المنازعات التجارية واسترداد الديون والطعون الضريبية.','Commercial disputes, debt recovery and tax appeals.']},
+ {k:'arb',n:['التحكيم','Arbitration'],d:['تمثيل الأطراف أمام هيئات ومراكز التحكيم.','Representing parties before arbitral tribunals and centres.']},
+ {k:'bank',n:['البنوك والمؤسسات المالية','Banks and financial institutions'],d:['الديون المتعثرة ومنازعات التمويل والأوراق المالية.','Non-performing debt, finance and securities disputes.']},
+ {k:'family',n:['قانون الأسرة','Family law'],d:['الصلح أولًا، ثم إنهاء الدعوى بما يحفظ استقرار الأسرة.','Reconciliation first, then a resolution that keeps the family stable.']},
+ {k:'civil',n:['القانون المدني','Civil law'],d:['المعاملات والتعاقدات بين الأفراد.','Dealings and agreements between individuals.']},
+ {k:'crime',n:['القانون الجنائي','Criminal law'],d:['الدفاع عن المتهم وتحليل ظروف القضية.','Defending the accused and analysing the circumstances of the case.']},
+ {k:'work',n:['منازعات العمل','Employment disputes'],d:['عقود العمل والفصل التعسفي والمستحقات، للعامل ولصاحب العمل.','Contracts, unfair dismissal and dues, for employees and employers.']},
+ {k:'admin',n:['القضاء الإداري ومجلس الدولة','Administrative courts and State Council'],d:['الطعن على القرارات الإدارية، وقضايا الرواتب والتعيين والجنسية.','Challenging administrative decisions, pay, appointment and nationality cases.']},
+ {k:'cyber',n:['الجرائم الإلكترونية','Cybercrime'],d:['الاحتيال والابتزاز والتجسس الرقمي.','Online fraud, extortion and digital spying.']},
+ {k:'ip',n:['العلامات التجارية وبراءات الاختراع','Trademarks and patents'],d:['تسجيل العلامة والبراءة والمصنف، وحمايتها.','Registering and protecting marks, patents and creative works.']},
+ {k:'media',n:['الإعلام والسينما','Media and film'],d:['شركات الإنتاج، وعقود الفنانين والمنتجين، وحقوق المؤلف.','Production companies, artist and producer contracts, copyright.']},
+ {k:'press',n:['مراجعة ما قبل النشر','Pre-publication review'],d:['مراجعة المحتوى الإعلامي والإلكتروني قبل أن يُنشر.','Checking media and online content before it goes out.']},
+ {k:'sport',n:['قانون الرياضة','Sports law'],d:['عقود اللاعبين وحقوق البث وتمثيل الأندية والأفراد.','Player contracts, broadcasting rights and representation.']},
+ {k:'advice',n:['الاستشارات القانونية','Legal consultations'],d:['رأي شفهي أو مكتوب، ومنه جدوى التقاضي قبل أن تبدأ.','Spoken or written advice, including whether a case is worth bringing.']}];
+/* words people type that the area's own name does not hold */
+const KEY={real:'عقار عقارات شقة ارض بيت ايجار تسجيل شهر عقاري مقاول flat land rent apartment house villa',contract:'عقد اتفاق اتفاقية توقيع contract agreement',corp:'شركة شركات تاسيس استثمار company business',trade:'تجارة دين ديون ضريبة ضرايب شيك tax debt',arb:'تحكيم محكم',bank:'بنك قرض تمويل loan',family:'طلاق زواج حضانة نفقة خلع ميراث divorce marriage custody inheritance',civil:'تعويض مدني compensation',crime:'جنحة جناية قضية جنائية محضر criminal police',work:'عمل شغل موظف عامل مرتب فصل job salary employee',admin:'جنسية اقامة تعيين قرار حكومة residency visa',cyber:'نصب ابتزاز تهديد فيسبوك انترنت اختراق scam blackmail hacking',ip:'علامة براءة اختراع ماركة brand',media:'فيلم انتاج فنان ممثل film actor',press:'نشر محتوى صحافة',sport:'لاعب نادي كرة رياضة football club',advice:'استشارة راي سؤال question'};
+const byK=Object.fromEntries(AREAS.map(a=>[a.k,a]));
+const WHO=[['أفراد','Individuals'],['شركات','Companies'],['من خارج مصر','From abroad']];
+const D={own:['عقد البيع وإيصالات السداد','Sale contract and payment receipts'],id:['إثبات الشخصية','Proof of identity'],corr:['المراسلات مع الطرف الآخر','Correspondence with the other party'],con:['نسخة العقد','A copy of the contract'],date:['تواريخ الوقائع بالترتيب','Dates of what happened, in order'],shot:['صور الرسائل والحسابات','Screenshots of messages and accounts'],dec:['نسخة القرار وتاريخ وصوله إليك','The decision and the date you received it'],mar:['وثيقة الزواج وشهادات ميلاد الأبناء','Marriage certificate and children’s birth certificates'],logo:['الاسم أو الشعار وطبيعة النشاط','The name or logo and the type of business'],part:['أسماء الشركاء ورأس المال والنشاط','Partners, capital and activity'],inv:['الفواتير وكشف الحساب','Invoices and account statement'],unit:['بيانات الوحدة والمطوّر','Details of the unit and developer'],poa:['هل لك وكيل في مصر','Whether you have a representative in Egypt'],q:['أسئلتك مكتوبة','Your questions, written down']};
+const CASES=[
+ [[['اشتريت وحدة وأريد تسجيلها','I bought a unit and want to register it'],'real',['own','unit','id']],
+  [['فُصلت من عملي دون حق','I was dismissed unfairly'],'work',['con','date','corr']],
+  [['خلاف أسري أريد حلّه بهدوء','A family dispute I want settled calmly'],'family',['mar','date']],
+  [['أتعرض لابتزاز على الإنترنت','I am being blackmailed online'],'cyber',['shot','date']],
+  [['صدر ضدي قرار إداري','An administrative decision was made against me'],'admin',['dec','corr']]],
+ [[['أمامي عقد قبل التوقيع','I have a contract to sign'],'contract',['con','corr','q']],
+  [['أؤسس شركة جديدة','I am setting up a new company'],'corp',['part','id']],
+  [['عميل لا يسدد ما عليه','A client is not paying'],'trade',['con','inv','corr']],
+  [['أحمي اسم علامتي التجارية','I want to protect my brand name'],'ip',['logo','date']],
+  [['نزاع في عقد به شرط تحكيم','A dispute under an arbitration clause'],'arb',['con','corr','date']]],
+ [[['أشتري عقارًا على البحر الأحمر','I am buying property on the Red Sea'],'real',['unit','con','poa']],
+  [['نزاع مع مطوّر عقاري','A dispute with a developer'],'real',['own','corr','date']],
+  [['أبدأ نشاطًا في مصر','I am starting a business in Egypt'],'corp',['part','id','poa']],
+  [['عقد بالعربية والإنجليزية','A contract in Arabic and English'],'contract',['con','q']],
+  [['استشارة عن بُعد','A remote consultation'],'advice',['q','date']]]];
+const O={"taba":[761.9,331.9],"nuweiba":[745.3,369],"dahab":[734.5,411.8],"sharm":[721.6,458.6],"sokhna":[577.7,323],"galala":[584.2,337.5],"gouna":[674.8,500.6],"hurghada":[684.2,511.9],"hasheesh":[688.5,529.7],"alam":[762.6,688.7],"capital":[536.7,289.1],"mansoura":[512.2,172],"alamein":[334.5,223.7],"coast":[291.4,205.9],"matrouh":[211.5,181.7],"siwa":[87.8,355.3],"farafra":[264,528.1]};
+const SPOTS=[['hurghada','الغردقة','Hurghada',-26,10,1],['gouna','الجونة','El Gouna',-20,4],['hasheesh','سهل حشيش','Sahl Hasheesh',-20,12],['alam','مرسى علم','Marsa Alam',-20,10,1],['sharm','شرم الشيخ','Sharm El Sheikh',18,24,1,1],['dahab','دهب','Dahab',20,10,0,1],['nuweiba','نويبع','Nuweiba',-18,6],['taba','طابا','Taba',20,-6,1],['sokhna','العين السخنة','Ain Sokhna',-20,4],['galala','الجلالة','El Galala',-20,12],['capital','العاصمة الإدارية','New Capital',-20,6,2],['mansoura','المنصورة الجديدة','New Mansoura',0,38],['alamein','العلمين الجديدة','New Alamein',0,44],['coast','الساحل الشمالي','North Coast',0,44],['matrouh','مرسى مطروح','Marsa Matrouh',0,40,2],['siwa','سيوة','Siwa',0,40,1],['farafra','الفرافرة','Farafra',0,40,1]];
+
+/* ---------- the seal: guilloche rosette drawn from one formula ---------- */
+const ros=(r,a,n,s)=>{let d='';for(let i=0;i<=720;i++){const u=i/360*Math.PI,q=r+a*Math.sin(n*u+s);d+=(i?'L':'M')+(100+q*Math.cos(u)).toFixed(1)+' '+(100+q*Math.sin(u)).toFixed(1)}return d};
+const sealSVG=(lines,id)=>`<svg viewBox="0 0 200 200" width="100%" style="display:block"><g fill="none" stroke="currentColor">${lines?[0,1.05,2.1,3.14,4.19,5.24].map(s=>`<path d="${ros(58,13,12,s)}" stroke-width=".8"/>`).join('')+`<circle cx="100" cy="100" r="74" stroke-width="1"/><circle cx="100" cy="100" r="96" stroke-width="2.6"/><circle cx="100" cy="100" r="42" stroke-width="1"/>`:''}</g><path id="${id}" d="M100 100m-81 0a81 81 0 1 1 162 0a81 81 0 1 1-162 0" fill="none"/><text font-size="13" font-weight="600" fill="currentColor" style="font-family:'IBM Plex Sans Arabic',sans-serif;direction:ltr"><textPath href="#${id}" textLength="496" lengthAdjust="spacing">ASSY LAW FIRM&#160;&#160;HURGHADA&#160;&#160;SINCE 2002&#160;&#160;</textPath></text><text x="100" y="116" text-anchor="middle" font-size="62" font-weight="700" fill="currentColor" style="font-family:Amiri,serif">ع</text></svg>`;
+$('#sunseal').innerHTML=sealSVG(0,'s1');$('.stamp').innerHTML=sealSVG(1,'s2');$('.roll').innerHTML=sealSVG(1,'s3');
+$('#weave').innerHTML='<g fill="none" stroke="currentColor" stroke-width="1">'+[...Array(46)].map((_,i)=>{let d='';for(let x=0;x<=400;x+=8){const b=Math.exp(-(((x-200)/110)**2)-(((i*11-230)/170)**2));d+=(x?'L':'M')+x+' '+(i*11+4-46*b+5*Math.sin(x/34+i/5)).toFixed(1)}return`<path d="${d}"/>`}).join('')+'</g>';
+
+/* ---------- finder ---------- */
+let who=0,pick=0,area=null;
+const stamp=$('.stamp'),said=$('.said');
+const calm=()=>{stamp.classList.remove('on');said.textContent=''};
+function finder(){
+  $('.who').innerHTML=WHO.map((w,i)=>`<button type="button" aria-pressed="${i===who}">${t(w)}</button>`).join('');
+  $('.cases').innerHTML=CASES[who].map((c,i)=>`<button type="button" aria-pressed="${!area&&i===pick}">${t(c[0])}</button>`).join('');
+  const c=CASES[who][pick];
+  $('#fCase').textContent=area?t(['أكتبه في الوصف','Written in the description']):t(c[0]);
+  $('#fArea').textContent=t(byK[area||c[1]].n);
+  $('#fDocs').innerHTML=(area?['date','corr','q']:c[2]).map(k=>`<li>${t(D[k])}</li>`).join('');
+}
+$('.who').onclick=e=>{const i=$$('.who button').indexOf(e.target);if(i<0)return;who=i;pick=0;area=null;calm();finder();$$('.who button')[i].focus()};
+$('.cases').onclick=e=>{const i=$$('.cases button').indexOf(e.target);if(i<0)return;pick=i;area=null;calm();finder();$$('.cases button')[i].focus()};
+$('#sheet').onsubmit=e=>{e.preventDefault();
+  const n=$('#fNote').value.trim(),m=[t(['طلب استشارة','Consultation request']),t(['الموضوع: ','Matter: '])+$('#fCase').textContent,t(['التخصص: ','Practice area: '])+$('#fArea').textContent,n&&t(['الوصف: ','Description: '])+n].filter(Boolean).join('\n');
+  const ok=()=>{stamp.classList.add('on');said.textContent=t(['نُسخ الطلب.','Request copied.'])},no=()=>{said.textContent=t(['لم يسمح المتصفح بالنسخ.','The browser did not allow copying.'])};
+  try{navigator.clipboard.writeText(m).then(ok,no)}catch{no()}};
+
+/* ---------- areas ---------- */
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064b-\u0652]/g,'');
+function areas(){const q=norm($('#q').value.trim());const r=AREAS.filter(a=>norm([...a.n,...a.d,KEY[a.k]].join(' ')).includes(q));
+  $('.rows').innerHTML=r.map(a=>`<button type="button" data-k="${a.k}"><b>${t(a.n)}</b><i></i><span>${t(a.d)}</span></button>`).join('');$('.none').hidden=!!r.length}
+$('#q').oninput=areas;
+$('.rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;area=b.dataset.k;calm();finder();const s=innerWidth<861?$('#sheet'):$('#start');scrollTo({top:s.getBoundingClientRect().top+scrollY-84,behavior:still?'auto':'smooth'});$('#fNote').focus({preventScroll:true})};
+
+/* ---------- map ---------- */
+let spot='hurghada';const H0=O.hurghada;
+$('#arcs').innerHTML=SPOTS.slice(1).map(([k])=>{const p=O[k],mx=(p[0]+H0[0])/2,my=(p[1]+H0[1])/2,dx=p[0]-H0[0],dy=p[1]-H0[1];return`<path class="arc" data-s="${k}" pathLength="1" d="M${H0}Q${(mx+dy*.18).toFixed(1)} ${(my-Math.abs(dx)*.18).toFixed(1)} ${p}"/>`}).join('');
+$('#dots').innerHTML=SPOTS.map(([k])=>`<circle class="dot" data-s="${k}" cx="${O[k][0]}" cy="${O[k][1]}" r="${k==='hurghada'?13:7}"/>`).join('');
+function map(){
+  $('.spots').innerHTML=SPOTS.map(s=>`<button type="button" data-s="${s[0]}" aria-pressed="${s[0]===spot}">${s[L==='ar'?1:2]}</button>`).join('');tag()}
+function tag(){
+  $$('.arc,.dot').forEach(e=>e.classList.toggle('on',e.dataset.s===spot));
+  $$('.spots button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.s===spot));
+  $('#tags').innerHTML=SPOTS.filter(s=>s[0]===spot||s[5]&&Math.hypot(O[s[0]][0]-O[spot][0],O[s[0]][1]-O[spot][1])>(s[5]===2?130:70)).map(s=>{const[x,y]=O[s[0]],dx=s[3]??0,dy=s[4]??-20;return`<text class="${s[0]===spot?'tag':s[5]===2?'opt':''}${s[6]?' sea':''}" x="${x+dx}" y="${y+dy}" text-anchor="${dx>0?'start':dx<0?'end':'middle'}">${s[L==='ar'?1:2]}</text>`}).join('')}
+const choose=e=>{const k=e.target.dataset?.s;if(k&&k!==spot){spot=k;tag()}};
+$('.spots').onclick=choose;$('.spots').onpointerover=choose;$('.spots').onfocusin=choose;$('#dots').onpointerover=choose;$('#dots').onclick=choose;
+/* pinned scene: the same 0 to 1 number draws the lines and walks through the places */
+const scene=$('#where'),arcs=$$('.arc');let msp=0,mlast=-1;
+function trips(){
+  const b=scene.getBoundingClientRect(),pin=b.height>innerHeight*1.5;
+  const p=root.classList.contains('still')?1:pin?clamp(-b.top/(b.height-innerHeight)):clamp((innerHeight-b.top)/(b.height+innerHeight*.2));
+  msp+=(p-msp)*.12;if(Math.abs(p-msp)<.0006)msp=p;
+  const v=msp*1.12*arcs.length;arcs.forEach((a,i)=>a.style.strokeDashoffset=1-ease(0,1,v-i));
+  const i=Math.min(arcs.length,Math.floor(v+.5));if(pin&&i!==mlast&&msp!==p){mlast=i;spot=SPOTS[i][0];tag()}}
+
+/* ---------- path ---------- */
+const path=$('#path'),roll=$('.roll'),track=$('.track'),lis=$$('.steps li');let jp=0;
+function journey(){
+  const b=path.getBoundingClientRect(),pin=b.height>innerHeight*1.5;
+  const p=flat?1:pin?clamp(-b.top/(b.height-innerHeight)*1.15):clamp((innerHeight*.9-track.getBoundingClientRect().bottom)/(innerHeight*.6));
+  jp+=(p-jp)*.12;if(Math.abs(p-jp)<.0005)jp=p;
+  const w=track.clientWidth,d=roll.clientWidth,x=(w-d)*jp,dir=L==='ar'?-1:1;
+  track.style.setProperty('--t',(x+d/2)/w);roll.style.transform=`translateX(${dir*x}px) rotate(${dir*(1-jp)*-(w-d)/(Math.PI*d)*360}deg)`;
+  if(pin)lis.forEach((l,i)=>l.style.opacity=.22+.78*clamp((jp*3-i+.12)*3));else lis.forEach(l=>l.style.opacity=1)}
+
+/* ---------- language ---------- */
+const TX=$$('[data-en]').map(e=>[e,e.innerHTML,e.dataset.en]);let words=[];
+function paint(){
+  root.lang=L;root.dir=L==='ar'?'rtl':'ltr';
+  TX.forEach(([e,a,b])=>e.innerHTML=t([a,b]));
+  if(!still){let n=0;const h=$('.open h1');h.innerHTML=h.innerHTML.split(/<br>/).map(l=>l.split(' ').map(x=>`<span class="up" style="--i:${n++}"><span>${x}</span></span>`).join(' ')).join('<br>')}
+  const w=$('[data-words]');w.innerHTML=w.textContent.split(' ').map(x=>`<span>${x}</span>`).join(' ');words=$$('span',w);
+  const q=$('#q');q.placeholder=L==='ar'?'ابحث: عقار، عمل، شركة':q.dataset.ph;
+  const b=$('.lang');b.textContent=L==='ar'?'English':'العربية';b.lang=L==='ar'?'en':'ar';
+  finder();areas();map();size()}
+$('.lang').onclick=()=>{L=L==='ar'?'en':'ar';calm();if(document.startViewTransition&&!still)document.startViewTransition(paint);else paint()};
+
+/* ---------- kashida: the wordmark stretches as you read ---------- */
+const ks=$$('.kash').map(e=>({e,i:$('i',e),s:$$('span',e),end:e.dataset.k==='end'}));
+function kfit(){const c=document.createElement('canvas').getContext('2d');c.font='700 400px Amiri';c.textBaseline='alphabetic';const m=c.measureText('ـ');
+  const up=m.actualBoundingBoxAscent/400,dn=m.actualBoundingBoxDescent/400;if(up+dn>.01&&up+dn<.3)root.style.setProperty('--kt',(up+dn).toFixed(4));
+  ks.forEach(k=>{const f=parseFloat(getComputedStyle(k.e).fontSize),p=document.createElement('span');p.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';k.s[1].append(p);k.y=(p.getBoundingClientRect().bottom-k.e.getBoundingClientRect().top)/f-up;p.remove();k.i.style.marginTop=k.y+'em';k.g=k.s[0].offsetWidth+k.s[1].offsetWidth})}
+
+/* ---------- hero: engraved Red Sea, sunrise becomes the seal ---------- */
+const cv=$('.stage canvas'),hero=$('.hero'),say=$('.say'),open=$('.open'),sun=$('#sunseal'),bar=$('.bar');
+const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'});let U,W,Hh,dpr,ready=false;
+const FS=`#version 300 es
+precision highp float;uniform vec2 R,S;uniform vec2 M;uniform float T,r,h,wipe,sl,A;out vec4 o;
+const vec3 INK=vec3(.106,.169,.769),DEEP=vec3(.043,.071,.392),PAP=vec3(.961,.965,.953),WAX=vec3(.941,.329,.235),LN=vec3(.80,.85,1.);
+float ln(float p,float w){float f=abs(fract(p)-.5)*2.,a=fwidth(p)*1.6;float l=smoothstep(1.-w-a,1.-w+a,f);return mix(l,w,smoothstep(.55,1.3,a));}
+void main(){vec2 q=gl_FragCoord.xy,v=q-S;float d=length(v),n=d/r,a=atan(v.y,v.x),b=(h-q.y)/R.y;
+ vec2 pm=q-M;float e=A*exp(-dot(pm,pm)/(R.y*R.y*.022));
+ float day=1.-smoothstep(wipe-1.5,wipe+1.5,d);
+ vec3 g=mix(mix(INK,DEEP,smoothstep(.15,1.,q.y/R.y)),PAP,day),lc=mix(LN,INK,day),c=g;
+ if(b<=0.){
+  float p=n*11.+.34*sin(a*18.+T*.12)*exp(-max(n-1.,0.)*.5)-e*2.4;
+  c=mix(g,lc,ln(p,mix(.44*exp(-max(n-1.,0.)*.66),.3,e*.7))*mix(mix(.78*exp(-max(n-2.,0.)*.42),.8,e*.8),.55,day)*(1.-sl));
+ }else{
+  float z=.1/(b+.014);vec2 w=vec2(v.x/R.y*z*10.,z*13.);
+  float m=sin(w.x*1.2+w.y*.8+T*.55)+.62*sin(w.x*2.6-w.y*1.5+T*.8)+.38*sin(w.x*5.3+w.y*2.9-T*1.05);
+  float p=50.*pow(b,.6)+m*(.1+.34*smoothstep(0.,.22,b))+e*1.1;
+  float rf=exp(-pow(v.x/(r*(.5+b*4.2)),2.))*smoothstep(-.5,.9,m+.35)*(1.-.45*smoothstep(.1,.5,b));
+  float wd=mix(.2+.2*smoothstep(-.3,1.5,m),.82,rf);
+  c=mix(mix(g,g*.9,1.-day),mix(lc,WAX,smoothstep(.2,.24,rf)),ln(p,wd));
+ }
+ if(d<r+2.&&b<=0.){
+  float k=n*10.,y=1.1*n;
+  float l=max(max(ln(k+y*sin(a*12.+T*.1),.2),ln(k-y*sin(a*12.+T*.1),.2)),ln(k+y*sin(a*24.-T*.08),.12));
+  l*=smoothstep(.42,.43,n)*(1.-smoothstep(.735,.745,n));
+  float cr=max(1.-smoothstep(.006,.012,abs(n-.425)),max(1.-smoothstep(.006,.012,abs(n-.74)),1.-smoothstep(.016,.024,abs(n-.965))));
+  l=max(l,cr);
+  vec3 f=mix(mix(WAX,vec3(1.),l*.8),mix(PAP,WAX,l),sl);
+  c=mix(c,f,1.-smoothstep(r-1.,r+1.,d));
+ }
+ o=vec4(c,1.);}`;
+if(gl){const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x};
+ const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,'#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}'));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);
+ if(gl.getProgramParameter(P,gl.LINK_STATUS)){gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(gl.getAttribLocation(P,'p'),2,gl.FLOAT,false,0,0);U=Object.fromEntries(['R','S','M','A','T','r','h','wipe','sl'].map(n=>[n,gl.getUniformLocation(P,n)]));ready=true}}
+if(still||!ready)root.classList.add('still');
+const flat=root.classList.contains('still');
+function size(){const b=cv.getBoundingClientRect();W=b.width;Hh=b.height;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(3.2e6/(W*Hh)));cv.width=W*dpr;cv.height=Hh*dpr;if(gl)gl.viewport(0,0,cv.width,cv.height);kfit();frame()}
+function prog(){const b=hero.getBoundingClientRect();return flat?0:clamp(-b.top/(b.height-innerHeight))}
+function frame(now=0){
+  const max=root.scrollHeight-innerHeight;
+  ks.forEach(k=>{let w;if(k.end){const b=k.e.getBoundingClientRect(),q=flat?1:ease(innerHeight*1.02,innerHeight*.5,b.top);w=Math.max(0,(k.e.clientWidth-k.g)*Math.max(q,0))}else w=(innerWidth<861?54:120)*clamp(scrollY/max);k.i.style.width=w+2+'px'});
+  const raw=prog();sp+=(raw-sp)*.14;if(Math.abs(raw-sp)<.0004)sp=raw;let p=sp;const mid=36;let tone='paper';for(const s of $$('[data-tone]:not(.bar)')){const b=s.getBoundingClientRect();if(b.top<=mid&&b.bottom>mid)tone=s.dataset.tone}
+  if(tone==='night'&&p>.4)tone='clear';bar.dataset.tone=scrollY<60&&raw===0?'night':tone;
+  if(!ready)return;
+  const wide=W>860,rtl=L==='ar',side=rtl?1:-1;
+  const k=ease(.05,.62,p),hz=mix(wide?.27:.26,-.25,ease(.3,.68,p))*Hh;
+  const r=mix(wide?Hh*.2:Math.min(W*.23,Hh*.13),wide?Math.min(Hh*.33,W*.185):Math.min(W*.33,Hh*.2),k);
+  const x0=wide?.5-.24*side:.5,x1=wide?.5-.285*side:.5,x=mix(x0,x1,k)*W,y=mix((wide?.27:.26)*Hh+r*(wide?.42:.3),wide?Hh*.48:Hh*.24,k);
+  const wp=ease(.16,.46,p),sl=ease(.46,.6,p);
+  gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.S,x*dpr,y*dpr);gl.uniform1f(U.T,flat?4:now/1000);mx+=(px-mx)*.09;my+=(py-my)*.09;ma+=(pa-ma)*.06;gl.uniform2f(U.M,mx*dpr,(Hh-my)*dpr);gl.uniform1f(U.A,ma);gl.uniform1f(U.r,r*dpr);gl.uniform1f(U.h,hz*dpr);gl.uniform1f(U.wipe,wp*wp*Math.hypot(W,Hh)*1.15*dpr);gl.uniform1f(U.sl,sl);gl.drawArrays(gl.TRIANGLES,0,3);
+  if(flat)return;
+  const o=1-ease(.06,.2,p);open.style.opacity=o;open.style.visibility=o>.01?'visible':'hidden';open.style.transform=`translateY(${-60*(1-o)}px)`;
+  say.style.visibility=p>.44?'visible':'hidden';say.style.opacity=ease(.44,.52,p);
+  words.forEach((w,i)=>w.style.opacity=.12+.88*ease(0,1,(p-.52)/.36*(words.length+1)-i));
+  sun.style.width=sun.style.height=2*r+'px';sun.style.transform=`translate(${x-r}px,${Hh-y-r}px)`;sun.style.opacity=ease(.36,.46,p);sun.style.color=sl>.5?'#f0543c':'#fff'}
+/* one loop for the page; scenes that are off screen do not run */
+const on=new Map([[hero,true],[scene,false],[path,false]]);const look=new IntersectionObserver(es=>es.forEach(e=>on.set(e.target,e.isIntersecting)));on.forEach((_,k)=>look.observe(k));
+let sp=0,ly=scrollY,mx=0,my=0,ma=0,px=0,py=0,pa=0;
+if(matchMedia('(hover:hover)').matches){hero.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;if(!pa){mx=px;my=py}pa=1});hero.addEventListener('pointerleave',()=>pa=0)}
+const loop=n=>{if(!document.hidden){if(on.get(hero))frame(n);if(on.get(scene))trips();if(on.get(path))journey()}requestAnimationFrame(loop)};
+addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>6){bar.classList.toggle('away',y>ly&&y>200&&!still);ly=y}if(!on.get(hero)||flat)frame(performance.now());if(flat)trips()},{passive:true});
+if(!still&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+  $$('.find h2,.find .lead,.cases,.sheet,.seek,.map .tx,.pic,.man>div,.ask h2,.end .row').forEach((e,i)=>{e.classList.add('rv');io.observe(e)})}
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(size,80)});
+paint();trips();journey();if(!flat)requestAnimationFrame(loop);
+const go=()=>root.classList.add('go');Promise.race([Promise.all([document.fonts?.load('700 90px Amiri','مستشارك')]),new Promise(r=>setTimeout(r,1400))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(go)),go);
+document.fonts?.ready.then(size);document.fonts?.load('700 40px Amiri','عاصي').then(size);
+}
+</script>
+</body>
+</html>
